@@ -12,6 +12,18 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   order filled, a stop or target hit, an order placed/cancelled on the account holder's behalf, and
   anything that needs a decision. Not for routine "no trade" scans or quiet checks.
 
+## Real Vision / GMI signals (29 Nov 2026, account holder's yes)
+
+- The free Real Vision connector (mcp.realvision.com/free) gives GMI's macro regime, Bitcoin Market Light,
+  crypto liquidity, BTC fair value and the US data calendar. Cite "GMI, Real Vision" with the as_of date.
+- Used in: the 07:55 chart (Market Light + GMI liquidity; push only when the light changes colour or excess
+  liquidity turns abundant), the 07:15 and 13:45 scans (rv_calendar for data times), the Friday liquidity
+  check (GMI regime; the turn checklist now has six items incl. the Market Light) and the Monday crypto check
+  (BTC vs GMI fair value, Market Light).
+- Buy plan agreed 28–29 Nov (for new money; nothing placed yet): while the Market Light is red, half as
+  waiting orders (BTC 57,500 and 50,500 plus the existing 54,000; HYPE 57.00; no NEAR/SUI), half held as cash
+  for the green light, then BTC at market (mostly BTC, a slice of HYPE). Every order still needs a yes.
+
 ## 1. The chart sets the stop
 
 - Before any trade, read the daily chart and find the relevant structure:
