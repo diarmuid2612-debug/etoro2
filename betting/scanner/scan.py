@@ -244,6 +244,9 @@ def scan(cfg, hours):
         if not hk or not ak:
             skipped.add(f"{event} (no data for {home_name if not hk else away_name})")
             continue
+        if hk == ak or table[hk] is table[ak] or (table[hk]["gf"], table[hk]["ga"], table[hk]["played"]) == (table[ak]["gf"], table[ak]["ga"], table[ak]["played"]):
+            skipped.add(f"{event} (both names matched the same team - rate manually)")
+            continue
         h, a = table[hk], table[ak]
         if h["league"] != a["league"]:
             skipped.add(f"{event} (different leagues - rate manually)")
