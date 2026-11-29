@@ -146,3 +146,15 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
   not checked.
 - Verdict: liquidity still tightening (excess falling, dollar high, curve flat, credit widening); 0 of 5.
   No 'trend has turned' add.
+
+### 29 Nov 2026 — first GMI readings via the Real Vision connector (free MCP, as of 29 Nov)
+- Regime: environment risk-on, "Expansion · fading" (since 1 Oct); global liquidity rising (trend
+  intact) but decelerating; financial conditions **red** since 25 Sep; rates: hikes priced; excess
+  liquidity **scarce** since Feb 2025; clock "mid to late rise"; season Summer, cooling (inflation
+  gauge Hot, "the top is forming"). Bank lending +7.7% YoY (the cycle-extension tell).
+- Crypto: BTC $59,186 (28 Nov), 1.7σ under GMI fair value (~$141–143k). **Bitcoin Market Light red
+  (cash/T-bills) since 13 Nov.** Crypto Liquidity Composite −0.57σ (22 Nov), flat over 3 months.
+  Stablecoin 90-day supply change −6.07% (9th percentile of 5 years). Fear & Greed 11.
+- Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
+- Use from now on: record the Market Light, the Crypto Liquidity Composite and the regime states in
+  the weekly check alongside our FRED proxy. A green Market Light counts toward the turn.
