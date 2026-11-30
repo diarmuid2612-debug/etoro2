@@ -1,165 +1,165 @@
 team,league,played,goals_for,goals_against,league_avg_goals_per_team,estimated,as_of
-Arsenal,Premier League,11,17,7,1.38,,2026-11-23
-Aston Villa,Premier League,11,14,17,1.38,,2026-11-23
-Bournemouth,Premier League,11,18,14,1.38,,2026-11-23
-Brentford,Premier League,11,20,11,1.38,,2026-11-23
-Brighton,Premier League,11,26,9,1.38,,2026-11-23
-Chelsea,Premier League,11,20,20,1.38,,2026-11-23
-Coventry,Premier League,11,13,21,1.38,,2026-11-23
-Crystal Palace,Premier League,11,12,27,1.38,,2026-11-23
-Everton,Premier League,11,12,14,1.38,,2026-11-23
-Fulham,Premier League,11,11,13,1.38,,2026-11-23
-Hull,Premier League,11,13,11,1.38,,2026-11-23
-Ipswich,Premier League,11,15,22,1.38,,2026-11-23
-Leeds,Premier League,11,14,9,1.38,,2026-11-23
-Liverpool,Premier League,11,18,10,1.38,,2026-11-23
-Man City,Premier League,11,22,14,1.38,,2026-11-23
-Manchester City,Premier League,11,22,14,1.38,,2026-11-23
-Man Utd,Premier League,11,14,23,1.38,,2026-11-23
-Manchester United,Premier League,11,14,23,1.38,,2026-11-23
-Newcastle,Premier League,11,15,18,1.38,,2026-11-23
-Nottm Forest,Premier League,11,9,15,1.38,,2026-11-23
-Nottingham Forest,Premier League,11,9,15,1.38,,2026-11-23
-Sunderland,Premier League,11,8,17,1.38,,2026-11-23
-Tottenham,Premier League,11,12,11,1.38,,2026-11-23
-Birmingham,Championship,17,30,15,1.45,,2026-11-25
-Blackburn,Championship,17,25,25,1.45,,2026-11-25
-Bolton,Championship,17,22,33,1.45,,2026-11-25
-Bristol City,Championship,17,17,27,1.45,,2026-11-25
-Burnley,Championship,17,24,35,1.45,,2026-11-25
-Cardiff,Championship,17,28,33,1.45,,2026-11-25
-Charlton,Championship,17,18,25,1.45,,2026-11-25
-Derby,Championship,17,14,35,1.45,,2026-11-25
-Lincoln,Championship,17,15,31,1.45,,2026-11-25
-Middlesbrough,Championship,17,34,20,1.45,,2026-11-25
-Millwall,Championship,17,24,30,1.45,,2026-11-25
-Norwich,Championship,17,35,26,1.45,,2026-11-25
-Portsmouth,Championship,17,22,19,1.45,,2026-11-25
-Preston,Championship,17,18,31,1.45,,2026-11-25
-QPR,Championship,17,26,19,1.45,,2026-11-25
-Sheff Utd,Championship,17,26,20,1.45,,2026-11-25
-Sheffield Utd,Championship,17,26,20,1.45,,2026-11-25
-Southampton,Championship,17,32,16,1.45,,2026-11-25
-Stoke,Championship,17,27,19,1.45,,2026-11-25
-Swansea,Championship,17,25,22,1.45,,2026-11-25
-Watford,Championship,17,13,28,1.45,,2026-11-25
-West Brom,Championship,17,28,18,1.45,,2026-11-25
-West Ham,Championship,17,38,25,1.45,,2026-11-25
-Wolves,Championship,17,31,19,1.45,,2026-11-25
-Wrexham,Championship,17,20,21,1.45,,2026-11-25
-Augsburg,Bundesliga,10,23,21,1.69,,2026-11-22
-Bayern Munich,Bundesliga,10,30,10,1.69,,2026-11-22
-Bayern Munchen,Bundesliga,10,30,10,1.69,,2026-11-22
-Dortmund,Bundesliga,10,17,7,1.69,,2026-11-22
-Eintracht Frankfurt,Bundesliga,10,16,20,1.69,,2026-11-22
-Elversberg,Bundesliga,10,17,19,1.69,,2026-11-22
-FC Koln,Bundesliga,10,11,15,1.69,,2026-11-22
-1. FC Koln,Bundesliga,10,11,15,1.69,,2026-11-22
-Freiburg,Bundesliga,10,21,10,1.69,,2026-11-22
-Hamburger SV,Bundesliga,10,10,24,1.69,,2026-11-22
-Hoffenheim,Bundesliga,10,16,18,1.69,,2026-11-22
-Leverkusen,Bundesliga,10,24,17,1.69,,2026-11-22
-Mgladbach,Bundesliga,10,12,26,1.69,,2026-11-22
-Monchengladbach,Bundesliga,10,12,26,1.69,,2026-11-22
-Borussia Monchengladbach,Bundesliga,10,12,26,1.69,,2026-11-22
-Mainz,Bundesliga,10,19,22,1.69,,2026-11-22
-Paderborn,Bundesliga,10,8,15,1.69,,2026-11-22
-RB Leipzig,Bundesliga,10,32,14,1.69,,2026-11-22
-Schalke 04,Bundesliga,10,5,11,1.69,,2026-11-22
-Schalke,Bundesliga,10,5,11,1.69,,2026-11-22
-Stuttgart,Bundesliga,10,15,15,1.69,,2026-11-22
-Union Berlin,Bundesliga,10,8,26,1.69,,2026-11-22
-Werder Bremen,Bundesliga,10,21,15,1.69,,2026-11-22
-Atalanta,Serie A,12,21,24,1.58,,2026-11-23
-Bologna,Serie A,12,17,15,1.58,,2026-11-23
-Cagliari,Serie A,12,10,17,1.58,,2026-11-23
-Como,Serie A,12,20,10,1.58,,2026-11-23
-Fiorentina,Serie A,12,17,28,1.58,,2026-11-23
-Frosinone,Serie A,12,25,20,1.58,,2026-11-23
-Genoa,Serie A,12,13,16,1.58,,2026-11-23
-Inter,Serie A,12,32,17,1.58,,2026-11-23
-Juventus,Serie A,12,19,12,1.58,,2026-11-23
-Lazio,Serie A,12,28,9,1.58,,2026-11-23
-Lecce,Serie A,12,12,25,1.58,,2026-11-23
-AC Milan,Serie A,12,28,14,1.58,,2026-11-23
-Monza,Serie A,12,20,25,1.58,,2026-11-23
-Napoli,Serie A,12,19,14,1.58,,2026-11-23
-Parma,Serie A,12,10,22,1.58,,2026-11-23
-Roma,Serie A,12,36,11,1.58,,2026-11-23
-Sassuolo,Serie A,12,16,31,1.58,,2026-11-23
-Torino,Serie A,12,15,18,1.58,,2026-11-23
-Udinese,Serie A,12,13,26,1.58,,2026-11-23
-Venezia,Serie A,12,8,25,1.58,,2026-11-23
-Alaves,La Liga,13,18,18,1.44,,2026-11-23
-Athletic Bilbao,La Liga,12,15,12,1.44,,2026-11-23
-Atletico Madrid,La Liga,13,26,10,1.44,,2026-11-23
-Barcelona,La Liga,13,51,15,1.44,,2026-11-23
-Betis,La Liga,13,21,16,1.44,,2026-11-23
-Celta Vigo,La Liga,13,11,12,1.44,,2026-11-23
-Elche,La Liga,13,15,21,1.44,,2026-11-23
-Espanyol,La Liga,13,14,14,1.44,,2026-11-23
-Getafe,La Liga,13,8,21,1.44,,2026-11-23
-Deportivo,La Liga,13,16,17,1.44,,2026-11-23
-Deportivo La Coruna,La Liga,13,16,17,1.44,,2026-11-23
-Levante,La Liga,13,17,22,1.44,,2026-11-23
-Malaga,La Liga,13,9,24,1.44,,2026-11-23
-Osasuna,La Liga,13,13,23,1.44,,2026-11-23
-Real Madrid,La Liga,13,33,11,1.44,,2026-11-23
-Racing Santander,La Liga,13,20,32,1.44,,2026-11-23
-Sevilla,La Liga,13,18,20,1.44,,2026-11-23
-Real Sociedad,La Liga,13,23,23,1.44,,2026-11-23
-Valencia,La Liga,13,9,20,1.44,,2026-11-23
-Rayo Vallecano,La Liga,12,15,22,1.44,,2026-11-23
-Villarreal,La Liga,13,19,18,1.44,,2026-11-23
-Angers,Ligue 1,11,9,23,1.47,,2026-11-22
-Auxerre,Ligue 1,11,14,25,1.47,,2026-11-22
-Brest,Ligue 1,11,19,12,1.47,,2026-11-22
-Le Havre,Ligue 1,11,10,25,1.47,,2026-11-22
-Le Mans,Ligue 1,11,15,21,1.47,,2026-11-22
-Lens,Ligue 1,11,18,16,1.47,,2026-11-22
-Lille,Ligue 1,11,14,8,1.47,,2026-11-22
-Lorient,Ligue 1,11,10,9,1.47,,2026-11-22
-Lyon,Ligue 1,11,16,9,1.47,,2026-11-22
-Marseille,Ligue 1,11,24,17,1.47,,2026-11-22
-Monaco,Ligue 1,11,14,12,1.47,,2026-11-22
-Nice,Ligue 1,11,17,15,1.47,,2026-11-22
-Paris FC,Ligue 1,11,21,10,1.47,,2026-11-22
-Paris St-G,Ligue 1,11,25,12,1.47,,2026-11-22
-PSG,Ligue 1,11,25,12,1.47,,2026-11-22
-Paris Saint Germain,Ligue 1,11,25,12,1.47,,2026-11-22
-Rennes,Ligue 1,11,22,22,1.47,,2026-11-22
-Strasbourg,Ligue 1,11,18,23,1.47,,2026-11-22
-Toulouse,Ligue 1,11,16,15,1.47,,2026-11-22
-Troyes,Ligue 1,11,10,18,1.47,,2026-11-22
-AZ Alkmaar,Eredivisie,13,29,17,1.95,,2026-11-22
-AZ,Eredivisie,13,29,17,1.95,,2026-11-22
-Ajax,Eredivisie,13,35,15,1.95,,2026-11-22
-Cambuur,Eredivisie,13,28,29,1.95,,2026-11-22
-ADO Den Haag,Eredivisie,13,16,28,1.95,,2026-11-22
-Excelsior,Eredivisie,13,19,31,1.95,,2026-11-22
-Feyenoord,Eredivisie,13,38,20,1.95,,2026-11-22
-Fortuna Sittard,Eredivisie,13,21,20,1.95,,2026-11-22
-Go Ahead Eagles,Eredivisie,13,24,28,1.95,,2026-11-22
-Groningen,Eredivisie,13,30,31,1.95,,2026-11-22
-Heerenveen,Eredivisie,13,27,17,1.95,,2026-11-22
-NEC,Eredivisie,13,21,25,1.95,,2026-11-22
-NEC Nijmegen,Eredivisie,13,21,25,1.95,,2026-11-22
-PSV,Eredivisie,13,44,16,1.95,,2026-11-22
-Sparta Rotterdam,Eredivisie,13,22,34,1.95,,2026-11-22
-Telstar,Eredivisie,13,19,28,1.95,,2026-11-22
-Twente,Eredivisie,13,32,13,1.95,,2026-11-22
-Utrecht,Eredivisie,13,23,37,1.95,,2026-11-22
-Willem II,Eredivisie,13,12,42,1.95,,2026-11-22
-PEC Zwolle,Eredivisie,13,16,25,1.95,,2026-11-22
-Aberdeen,Scottish Premiership,14,18,23,1.51,,2026-11-24
-Celtic,Scottish Premiership,14,32,11,1.51,,2026-11-24
-Dundee,Scottish Premiership,14,19,25,1.51,,2026-11-24
-Dundee Utd,Scottish Premiership,13,21,17,1.51,,2026-11-24
-Falkirk,Scottish Premiership,14,22,15,1.51,,2026-11-24
-Hearts,Scottish Premiership,13,34,22,1.51,,2026-11-24
-Hibernian,Scottish Premiership,14,17,22,1.51,,2026-11-24
-Kilmarnock,Scottish Premiership,14,15,33,1.51,,2026-11-24
-Motherwell,Scottish Premiership,14,16,23,1.51,,2026-11-24
-Rangers,Scottish Premiership,14,26,12,1.51,,2026-11-24
-St Johnstone,Scottish Premiership,14,18,22,1.51,,2026-11-24
-St Mirren,Scottish Premiership,14,13,26,1.51,,2026-11-24
+Arsenal,Premier League,12,19,9,1.4,,2026-11-29
+Aston Villa,Premier League,12,16,19,1.4,,2026-11-29
+Bournemouth,Premier League,12,20,15,1.4,,2026-11-29
+Brentford,Premier League,12,24,11,1.4,,2026-11-29
+Brighton,Premier League,12,26,10,1.4,,2026-11-29
+Chelsea,Premier League,12,22,23,1.4,,2026-11-29
+Coventry,Premier League,12,13,24,1.4,,2026-11-29
+Crystal Palace,Premier League,12,14,30,1.4,,2026-11-29
+Everton,Premier League,12,13,15,1.4,,2026-11-29
+Fulham,Premier League,12,12,15,1.4,,2026-11-29
+Hull,Premier League,12,16,13,1.4,,2026-11-29
+Ipswich,Premier League,12,17,24,1.4,,2026-11-29
+Leeds,Premier League,12,17,9,1.4,,2026-11-29
+Liverpool,Premier League,12,19,11,1.4,,2026-11-29
+Man City,Premier League,12,24,16,1.4,,2026-11-29
+Manchester City,Premier League,12,24,16,1.4,,2026-11-29
+Man Utd,Premier League,12,14,27,1.4,,2026-11-29
+Manchester United,Premier League,12,14,27,1.4,,2026-11-29
+Newcastle,Premier League,12,16,18,1.4,,2026-11-29
+Nottm Forest,Premier League,12,12,17,1.4,,2026-11-29
+Nottingham Forest,Premier League,12,12,17,1.4,,2026-11-29
+Sunderland,Premier League,12,8,19,1.4,,2026-11-29
+Tottenham,Premier League,12,14,11,1.4,,2026-11-29
+Birmingham,Championship,18,32,19,1.42,,2026-11-29
+Blackburn,Championship,18,26,25,1.42,,2026-11-29
+Bolton,Championship,18,26,35,1.42,,2026-11-29
+Bristol City,Championship,18,17,28,1.42,,2026-11-29
+Burnley,Championship,18,25,35,1.42,,2026-11-29
+Cardiff,Championship,18,28,36,1.42,,2026-11-29
+Charlton,Championship,18,18,26,1.42,,2026-11-29
+Derby,Championship,18,14,35,1.42,,2026-11-29
+Lincoln,Championship,18,15,31,1.42,,2026-11-29
+Middlesbrough,Championship,18,34,22,1.42,,2026-11-29
+Millwall,Championship,18,24,31,1.42,,2026-11-29
+Norwich,Championship,18,36,27,1.42,,2026-11-29
+Portsmouth,Championship,18,22,20,1.42,,2026-11-29
+Preston,Championship,18,19,32,1.42,,2026-11-29
+QPR,Championship,18,27,20,1.42,,2026-11-29
+Sheff Utd,Championship,18,27,21,1.42,,2026-11-29
+Sheffield Utd,Championship,18,27,21,1.42,,2026-11-29
+Southampton,Championship,18,34,16,1.42,,2026-11-29
+Stoke,Championship,18,27,20,1.42,,2026-11-29
+Swansea,Championship,18,28,22,1.42,,2026-11-29
+Watford,Championship,18,13,28,1.42,,2026-11-29
+West Brom,Championship,18,29,18,1.42,,2026-11-29
+West Ham,Championship,18,39,25,1.42,,2026-11-29
+Wolves,Championship,18,31,19,1.42,,2026-11-29
+Wrexham,Championship,18,21,21,1.42,,2026-11-29
+Augsburg,Bundesliga,11,27,21,1.73,,2026-11-29
+Bayern Munich,Bundesliga,11,30,10,1.73,,2026-11-29
+Bayern Munchen,Bundesliga,11,30,10,1.73,,2026-11-29
+Dortmund,Bundesliga,11,18,9,1.73,,2026-11-29
+Eintracht Frankfurt,Bundesliga,11,18,22,1.73,,2026-11-29
+Elversberg,Bundesliga,11,17,24,1.73,,2026-11-29
+FC Koln,Bundesliga,11,16,15,1.73,,2026-11-29
+1. FC Koln,Bundesliga,11,16,15,1.73,,2026-11-29
+Freiburg,Bundesliga,11,23,12,1.73,,2026-11-29
+Hamburger SV,Bundesliga,11,10,24,1.73,,2026-11-29
+Hoffenheim,Bundesliga,11,16,22,1.73,,2026-11-29
+Leverkusen,Bundesliga,11,26,18,1.73,,2026-11-29
+Mgladbach,Bundesliga,11,15,29,1.73,,2026-11-29
+Monchengladbach,Bundesliga,11,15,29,1.73,,2026-11-29
+Borussia Monchengladbach,Bundesliga,11,15,29,1.73,,2026-11-29
+Mainz,Bundesliga,11,21,23,1.73,,2026-11-29
+Paderborn,Bundesliga,11,16,16,1.73,,2026-11-29
+RB Leipzig,Bundesliga,11,34,16,1.73,,2026-11-29
+Schalke 04,Bundesliga,11,6,19,1.73,,2026-11-29
+Schalke,Bundesliga,11,6,19,1.73,,2026-11-29
+Stuttgart,Bundesliga,11,17,17,1.73,,2026-11-29
+Union Berlin,Bundesliga,11,9,28,1.73,,2026-11-29
+Werder Bremen,Bundesliga,11,24,18,1.73,,2026-11-29
+Atalanta,Serie A,12,21,24,1.55,,2026-11-29
+Bologna,Serie A,13,17,15,1.55,,2026-11-29
+Cagliari,Serie A,12,10,17,1.55,,2026-11-29
+Como,Serie A,13,23,10,1.55,,2026-11-29
+Fiorentina,Serie A,13,17,29,1.55,,2026-11-29
+Frosinone,Serie A,13,28,20,1.55,,2026-11-29
+Genoa,Serie A,13,13,20,1.55,,2026-11-29
+Inter,Serie A,13,36,17,1.55,,2026-11-29
+Juventus,Serie A,13,19,15,1.55,,2026-11-29
+Lazio,Serie A,13,30,10,1.55,,2026-11-29
+Lecce,Serie A,12,12,25,1.55,,2026-11-29
+AC Milan,Serie A,12,28,14,1.55,,2026-11-29
+Monza,Serie A,13,20,29,1.55,,2026-11-29
+Napoli,Serie A,13,19,14,1.55,,2026-11-29
+Parma,Serie A,13,10,25,1.55,,2026-11-29
+Roma,Serie A,13,40,11,1.55,,2026-11-29
+Sassuolo,Serie A,13,16,31,1.55,,2026-11-29
+Torino,Serie A,13,16,20,1.55,,2026-11-29
+Udinese,Serie A,13,14,26,1.55,,2026-11-29
+Venezia,Serie A,13,8,25,1.55,,2026-11-29
+Alaves,La Liga,14,20,19,1.48,,2026-11-29
+Athletic Bilbao,La Liga,13,19,15,1.48,,2026-11-29
+Atletico Madrid,La Liga,14,29,12,1.48,,2026-11-29
+Barcelona,La Liga,14,56,16,1.48,,2026-11-29
+Betis,La Liga,14,21,17,1.48,,2026-11-29
+Celta Vigo,La Liga,14,12,14,1.48,,2026-11-29
+Elche,La Liga,14,17,24,1.48,,2026-11-29
+Espanyol,La Liga,13,14,14,1.48,,2026-11-29
+Getafe,La Liga,13,8,21,1.48,,2026-11-29
+Deportivo,La Liga,14,17,22,1.48,,2026-11-29
+Deportivo La Coruna,La Liga,14,17,22,1.48,,2026-11-29
+Levante,La Liga,14,18,25,1.48,,2026-11-29
+Malaga,La Liga,14,12,28,1.48,,2026-11-29
+Osasuna,La Liga,14,14,24,1.48,,2026-11-29
+Real Madrid,La Liga,14,34,13,1.48,,2026-11-29
+Racing Santander,La Liga,14,23,33,1.48,,2026-11-29
+Sevilla,La Liga,14,22,22,1.48,,2026-11-29
+Real Sociedad,La Liga,14,25,27,1.48,,2026-11-29
+Valencia,La Liga,14,10,21,1.48,,2026-11-29
+Rayo Vallecano,La Liga,13,16,22,1.48,,2026-11-29
+Villarreal,La Liga,14,21,19,1.48,,2026-11-29
+Angers,Ligue 1,12,11,28,1.5,,2026-11-29
+Auxerre,Ligue 1,12,14,27,1.5,,2026-11-29
+Brest,Ligue 1,12,20,12,1.5,,2026-11-29
+Le Havre,Ligue 1,12,11,28,1.5,,2026-11-29
+Le Mans,Ligue 1,12,17,22,1.5,,2026-11-29
+Lens,Ligue 1,12,23,18,1.5,,2026-11-29
+Lille,Ligue 1,12,15,10,1.5,,2026-11-29
+Lorient,Ligue 1,12,10,11,1.5,,2026-11-29
+Lyon,Ligue 1,12,17,12,1.5,,2026-11-29
+Marseille,Ligue 1,12,26,17,1.5,,2026-11-29
+Monaco,Ligue 1,12,17,13,1.5,,2026-11-29
+Nice,Ligue 1,12,21,16,1.5,,2026-11-29
+Paris FC,Ligue 1,12,21,11,1.5,,2026-11-29
+Paris St-G,Ligue 1,12,27,12,1.5,,2026-11-29
+PSG,Ligue 1,12,27,12,1.5,,2026-11-29
+Paris Saint Germain,Ligue 1,12,27,12,1.5,,2026-11-29
+Rennes,Ligue 1,12,24,25,1.5,,2026-11-29
+Strasbourg,Ligue 1,12,21,24,1.5,,2026-11-29
+Toulouse,Ligue 1,12,19,17,1.5,,2026-11-29
+Troyes,Ligue 1,12,11,22,1.5,,2026-11-29
+AZ Alkmaar,Eredivisie,14,30,18,1.91,,2026-11-29
+AZ,Eredivisie,14,30,18,1.91,,2026-11-29
+Ajax,Eredivisie,14,36,16,1.91,,2026-11-29
+Cambuur,Eredivisie,14,30,31,1.91,,2026-11-29
+ADO Den Haag,Eredivisie,14,19,32,1.91,,2026-11-29
+Excelsior,Eredivisie,14,20,31,1.91,,2026-11-29
+Feyenoord,Eredivisie,14,39,21,1.91,,2026-11-29
+Fortuna Sittard,Eredivisie,14,22,22,1.91,,2026-11-29
+Go Ahead Eagles,Eredivisie,14,24,32,1.91,,2026-11-29
+Groningen,Eredivisie,14,31,32,1.91,,2026-11-29
+Heerenveen,Eredivisie,14,29,18,1.91,,2026-11-29
+NEC,Eredivisie,14,21,26,1.91,,2026-11-29
+NEC Nijmegen,Eredivisie,14,21,26,1.91,,2026-11-29
+PSV,Eredivisie,14,48,16,1.91,,2026-11-29
+Sparta Rotterdam,Eredivisie,14,24,36,1.91,,2026-11-29
+Telstar,Eredivisie,14,19,29,1.91,,2026-11-29
+Twente,Eredivisie,14,33,13,1.91,,2026-11-29
+Utrecht,Eredivisie,14,27,40,1.91,,2026-11-29
+Willem II,Eredivisie,14,13,43,1.91,,2026-11-29
+PEC Zwolle,Eredivisie,14,17,26,1.91,,2026-11-29
+Aberdeen,Scottish Premiership,15,20,23,1.56,,2026-11-29
+Celtic,Scottish Premiership,15,33,14,1.56,,2026-11-29
+Dundee,Scottish Premiership,15,19,27,1.56,,2026-11-29
+Dundee Utd,Scottish Premiership,14,23,24,1.56,,2026-11-29
+Falkirk,Scottish Premiership,15,23,17,1.56,,2026-11-29
+Hearts,Scottish Premiership,14,37,23,1.56,,2026-11-29
+Hibernian,Scottish Premiership,15,17,25,1.56,,2026-11-29
+Kilmarnock,Scottish Premiership,15,19,34,1.56,,2026-11-29
+Motherwell,Scottish Premiership,15,19,23,1.56,,2026-11-29
+Rangers,Scottish Premiership,15,28,13,1.56,,2026-11-29
+St Johnstone,Scottish Premiership,15,25,24,1.56,,2026-11-29
+St Mirren,Scottish Premiership,15,14,30,1.56,,2026-11-29
