@@ -391,6 +391,15 @@ When a holding or a candidate moves sharply, find the reason before judging it:
 
 ## Demo trial: one trade a day, placed without asking (from 17 Nov 2026, account holder's yes)
 
+- **RESTARTED 2 Dec 2026 as swing-only** (account holder: "Yes you can do it all without my permission"; demo only).
+  Each weekday the 07:15 scan (or the 13:45 scan if none was placed) places ONE demo trade without asking: the best
+  setup with a structural stop and at least 2:1 after the spread, labelled "meets bar" (3:1, or 2.5:1 A-grade) or
+  "below bar". Swing trades only: MIT at the retest level (or market if price is there) with stop-loss AND take-profit
+  attached, left to run on them (1–4 days) — no timed close-outs, so session restarts cannot strand a trade. One demo
+  trade open/pending at a time; cancel a waiting demo MIT if its setup is gone (level broken, data due before it
+  could fill sensibly). Skip if the demo quote asOf is stale (>2 min). Report each placement in chat in one line;
+  PushNotification only for fills and closes. Log in TRADE_LOG.md "Demo trial" (#3 onward); review after 10 closed
+  trades. The real account is unchanged: every real trade still needs an explicit yes.
 - **PAUSED 19 Nov 2026** (account holder's yes): session restarts kept expiring order tokens and
   delaying close-outs, and the demo quote feed went stale twice. Result so far: 2 trades closed,
   1 win (+$52.83), 1 loss (−$32.29), +$20.54. The 20:25/20:50 demo close-outs are disabled and the
