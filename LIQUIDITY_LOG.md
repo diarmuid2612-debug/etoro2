@@ -158,3 +158,25 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
 - Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
 - Use from now on: record the Market Light, the Crypto Liquidity Composite and the regime states in
   the weekly check alongside our FRED proxy. A green Market Light counts toward the turn.
+
+### 4 Dec 2026 (weekly) — turn checklist 0 of 6
+- Excess liquidity (ours) **−2.05pp** (2 Dec; proxy 25,922bn, YoY 5.77%, 6m ann 3.97%) vs −1.98 on 25 Nov: not turning up.
+- DXY (eToro USDOLLAR) **104.84**, rising (103.47 last week): above 102. 2-year 4.86 vs fed funds 3.89 = **+97bp**
+  (worse, from +75: more hikes priced). 2s10s **22bp** (flat). HY spread **3.48%** (from 3.72%: tighter, under 4%).
+  BTC ETF flows and Dec FOMC (9–10 Dec) odds: not fetched. Reports on 3 Dec cite "rising rate hike bets" and
+  negative ETF flows to open December.
+- GMI, Real Vision (as of 3 Dec): no regime state changes. Environment risk-on "Expansion · fading"; liquidity rising
+  (decelerating); financial conditions **red** (since 25 Sep); rates hikes priced; excess liquidity **scarce**; clock
+  mid-to-late rise; season Summer, cooling, inflation gauge Hot. **Market Light red** (since 13 Nov). Crypto Liquidity
+  Composite −0.62σ (29 Nov, falling); stablecoin 90-day supply −6.43% (8th pct). BTC −1.78σ under GMI fair value
+  $143,569 (lowest in 5 years); cycle gauge −1.43σ; Mayer multiple 0.84.
+- BTC **50,551** after a ~15% fall on 3 Dec (crypto-security / NSA-AI cryptography and quantum fears, >$2bn
+  liquidations); this week's low **50,010** (new weekly swing low). ~25% under the 200-week average (estimate
+  ~67,800: 14 Nov ~67,300 plus ~175/week as 2023 closes roll off; not recomputed in full). Under 72,049 (Coutts),
+  58,562 (June low) and 80,300. This is the "break" zone (47,000–50,500) noted on 14 Nov, not a normal dip.
+- BTC holdings: 7 positions at 1x, 0.017223 BTC, $1,139.29 in, avg 66,149, value $870.65, **−$268.64 (−23.6%)**.
+  MIT 1650960500 ($99.50 at 54,000) FILLED 3 Dec at 53,886 (position 3653426283). No BTC orders pending;
+  free cash $0.01.
+- Checklist: DXY under 100 ✗; 2y−FF toward 0 ✗ (widening); 2s10s steepening ✗; financial conditions ✗ (red);
+  excess liquidity turning up ✗; Market Light green ✗. **0 of 6.** No 'trend has turned' buy.
+- Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
