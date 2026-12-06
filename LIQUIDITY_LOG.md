@@ -180,3 +180,14 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
 - Checklist: DXY under 100 ✗; 2y−FF toward 0 ✗ (widening); 2s10s steepening ✗; financial conditions ✗ (red);
   excess liquidity turning up ✗; Market Light green ✗. **0 of 6.** No 'trend has turned' buy.
 - Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
+
+### 6 Dec 2026 (interim, account holder asked) — still 0 of 6
+- GMI, Real Vision (as of 6 Dec): **Market Light red** for the week of 4 Dec (since 13 Nov); regime unchanged (financial
+  conditions red, excess liquidity scarce, rates hikes priced, liquidity rising but decelerating). Crypto Liquidity
+  Composite −0.60σ (29 Nov, flat); stablecoin 90-day supply **−7.25%** (7th pct, falling).
+- Payrolls (4 Dec) **−6K** vs +90K forecast (prior revised to 144K); ISM Services 55.8, ISM Manufacturing 55.4. A weak
+  jobs print could cool hike pricing before the 9–10 Dec FOMC; not yet visible in the dollar (USDOLLAR 104.59, from 104.84).
+- Ours: no new FRED data since 4 Dec (excess −2.05pp, 2 Dec).
+- BTC fell through the 47,000–50,500 "break" zone: low **40,819** (5 Dec, 12:00 UTC), now ~44,770 (first time under
+  45,000 since Feb 2024). Reported drivers: NSA/CISA post-quantum warnings, spot ETF outflows (−$716m on 3 Dec),
+  ~$3.65bn liquidations. BTC holdings 0.017223 BTC, $1,139.29 in, value $771, **−$368 (−32%)**. No orders; cash $0.01.
