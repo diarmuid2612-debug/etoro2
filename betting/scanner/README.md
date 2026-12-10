@@ -67,6 +67,16 @@ automatically. Mark a row `estimated = yes` when a number is a guess.
 | gap_warning_points | 15 | Flag half stake when model and market differ by more than this |
 | shrink | 0.75 | How much to trust each team's own numbers vs the league average (lower = more cautious) |
 | home_advantage | 1.10 | Home team boost |
+| max_price | 4.0 | Ignore passes above this price (long shots went 0 from 12 in the review) |
+| max_gap_points | 20 | Ignore passes where model and market disagree by more than this |
+| strong_game_over25 | 0.65 | Overs only in games with at least this blended chance of 3+ goals |
+| allow_unders | no | Model unders hit 29% in the review, so they are off by default |
+| allow_european_overs | no | European overs hit 33%, so they are off by default |
+
+These five come from the 20 Nov - 9 Dec tips review (`betting/review`). You don't need to add them to
+`config.ini`: the defaults above apply. Bets that pass on value but break one of these rules are listed
+separately as "blocked by the review rules", for study. If Over 2.5 and Over 3.5 both pass in the same
+game, only Over 3.5 is kept. The final check is still yours: team news, and only bets you'd rate 6.5/10 or better.
 
 ## Troubleshooting
 

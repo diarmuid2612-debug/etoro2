@@ -290,8 +290,53 @@ def scan(cfg, hours):
                 "warning": ("GAP " + f"{gap:+.0f}pts - half stake") if abs(gap) > gap_warning else "",
                 "estimated": "yes" if (h["estimated"] or a["estimated"]) else "",
                 "xg": f"{hxg:.2f}-{axg:.2f}",
+                "european": is_cl,
+                "gap": gap,
+                "blended_chance": blended(price),
             })
+    apply_review_rules(rows, rules)
     report(rows, skipped, cfg)
+
+
+def apply_review_rules(rows, rules):
+    """Extra filters from the 20 Nov - 9 Dec tips review (betting/review).
+
+    Over 3.5 picks hit 59% (model said 56%), but over 2.5 picks in average games hit 40%,
+    Champions League overs 33%, model unders 29% and long shots above 4.0 were 0 from 12.
+    A bet that passes the value rules is only kept if it also passes these.
+    """
+    max_price = float(rules.get("max_price", 4.0))
+    max_gap = float(rules.get("max_gap_points", 20))
+    strong_game = float(rules.get("strong_game_over25", 0.65))
+    allow_unders = rules.get("allow_unders", "no").strip().lower() in ("yes", "y", "1", "true")
+    allow_european_overs = rules.get("allow_european_overs", "no").strip().lower() in ("yes", "y", "1", "true")
+    # How strong a goals game is: the blended (model + market) chance of 3+ goals.
+    over25 = {r["match"]: r["blended_chance"] for r in rows if r["bet"] == "Over 2.5"}
+    for r in rows:
+        r["blocked"] = ""
+        if not r["pass"]:
+            continue
+        side = r["bet"].split()[0]
+        reasons = []
+        if r["price"] > max_price:
+            reasons.append(f"price over {max_price:g} (long shots were 0 from 12)")
+        if abs(r["gap"]) > max_gap:
+            reasons.append(f"model and market {abs(r['gap']):.0f} pts apart")
+        if side == "Under" and not allow_unders:
+            reasons.append("model unders hit 29%")
+        if side == "Over" and r["european"] and not allow_european_overs:
+            reasons.append("European overs hit 33% - consider both teams to score instead")
+        if side == "Over" and over25.get(r["match"], 0) < strong_game:
+            reasons.append(f"not a strong goals game (3+ goals {over25.get(r['match'], 0):.0%}, needs {strong_game:.0%})")
+        if reasons:
+            r["pass"] = False
+            r["blocked"] = "; ".join(reasons)
+    # Prefer Over 3.5 to Over 2.5 in the same game.
+    o35 = {r["match"] for r in rows if r["pass"] and r["bet"] == "Over 3.5"}
+    for r in rows:
+        if r["pass"] and r["bet"] == "Over 2.5" and r["match"] in o35:
+            r["pass"] = False
+            r["blocked"] = "Over 3.5 also passes - take that instead"
 
 
 def report(rows, skipped, cfg):
@@ -309,7 +354,13 @@ def report(rows, skipped, cfg):
         print("\nOver 1.5 lines for accas (study - model vs market, not value bets):")
         for r in acca[:12]:
             print(f"{r['kickoff']}  {r['match']:<34} Over 1.5  @ {r['price']:<5} model {r['model_chance']:.0%} vs market {r['market_chance']:.0%}")
+    blocked = [r for r in rows if r.get("blocked")]
+    if blocked:
+        print(f"\nPassed on value but blocked by the review rules ({len(blocked)}, study only):")
+        for r in blocked[:12]:
+            print(f"{r['kickoff']}  {r['match']:<34} {r['bet']:<10} @ {r['price']:<5} - {r['blocked']}")
     print(f"\n=== BETS THAT PASS THE RULES ({len(passing)}, best first) ===")
+    print("Still check team news, and only bet what you'd rate 6.5/10 or better.")
     if not passing:
         print("None. No bet is the right bet today.")
     for r in passing:
