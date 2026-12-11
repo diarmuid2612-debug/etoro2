@@ -191,3 +191,24 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
 - BTC fell through the 47,000–50,500 "break" zone: low **40,819** (5 Dec, 12:00 UTC), now ~44,770 (first time under
   45,000 since Feb 2024). Reported drivers: NSA/CISA post-quantum warnings, spot ETF outflows (−$716m on 3 Dec),
   ~$3.65bn liquidations. BTC holdings 0.017223 BTC, $1,139.29 in, value $771, **−$368 (−32%)**. No orders; cash $0.01.
+
+### 11 Dec 2026 (weekly) — turn checklist 0 of 6 (one improving)
+- Excess liquidity (ours) **−1.83pp** (9 Dec; proxy 26,072bn, YoY 5.97%, 6m ann 4.18%) vs −1.65 (2 Dec, revised up
+  by the H.8 bank-credit update): not turning up; the 6-month growth rate keeps slowing.
+- FOMC 9 Dec: **+25bp to 4.00–4.25%**, 12-0, projections point to more hikes in 2027. CPI (10 Dec) in line: headline
+  3.7% YoY (−0.1% MoM, petrol −8.6%), core 2.9% YoY (+0.2% MoM; the YoY jump is mostly a base effect).
+- DXY (eToro USDOLLAR) **104.75** (105.35 close 10 Dec): above 102. 2-year 4.78 vs fed funds ~4.13 after the hike
+  = **~+65bp** (from +97: improving, as the hike caught up with the 2-year; still far from 0). 2s10s **15bp**
+  (flatter: 22 → 18 → 14 → 15). HY spread **3.65%** (slowly widening, under 4%). BTC ETF flows and January hike odds:
+  not fetched.
+- GMI, Real Vision (as of 10 Dec): no regime state changes (financial conditions red; excess liquidity scarce;
+  rates hikes priced; liquidity rising, decelerating; season Summer cooling, inflation gauge Hot). Market Light
+  **red** (week of 4 Dec; this week's reading comes on today's Friday close). Crypto Liquidity Composite −0.68σ;
+  stablecoin 90-day supply −6.25% (improving from −7.25%). BTC −2.14σ vs fair value $143,516; MVRV 0.91;
+  Mayer 0.68; realized price $51,459 (falling).
+- BTC **46,625**: weekly swing low 40,819 (5 Dec); under the realized price, 58,562, 72,049, 80,300; ~31% under
+  the 200-week average (~68,000 est., not recomputed). This week's range 45,520–51,048 (bounce stalled at ~51k,
+  just under the realized price). BTC 7 positions, $1,139.29 in, **−$336 (−29.5%)**; no pending orders; cash $0.01.
+- Checklist: DXY <100 ✗; 2y−FF toward 0 ✗ (improving, +65bp); 2s10s steepening ✗; financial conditions ✗ (red);
+  excess liquidity turning up ✗; Market Light green ✗. **0 of 6.** No 'trend has turned' buy.
+- Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
