@@ -497,23 +497,24 @@ def likely(cfg, hours, top):
                 chance[line] = (1 - market_weight) * model + market_weight * market[line]
         gap = None if model_xg is None else (poisson_at_least(model_xg, 4) - market[3.5]) * 100
 
-        # Rating out of 10: the Over 3.5 chance, adjusted for how much we trust it.
-        rating, notes = chance[3.5] * 10 + 1, []
+        # Rating out of 10: the over chance, adjusted for how much we trust it.
+        adjust, notes = 1.0, []
         if model_xg is None:
-            rating -= 0.5
+            adjust -= 0.5
             notes.append("market only")
         elif abs(gap) <= 10:
-            rating += 0.5
+            adjust += 0.5
             notes.append("model agrees")
         elif abs(gap) > 20:
-            rating -= 1
+            adjust -= 1
             notes.append(f"model {gap:+.0f}pts off market")
         if is_euro:
-            rating -= 1
+            adjust -= 1
             notes.append("European (overs 3/9 in review)")
         if money < 1000:
-            rating -= 0.5
+            adjust -= 0.5
             notes.append("small market")
+        rating = chance[3.5] * 10 + adjust
         o35 = g["lines"].get(3.5, {}).get("over", (None, None))[0]
         rows.append({
             "rating": max(0.0, min(10.0, rating)),
@@ -523,15 +524,15 @@ def likely(cfg, hours, top):
             "o35_price": o35, "o35": chance[3.5],
             "o45_price": g["lines"].get(4.5, {}).get("over", (None, None))[0], "o45": chance[4.5],
             "o55_price": g["lines"].get(5.5, {}).get("over", (None, None))[0], "o55": chance[5.5],
-            "money": round(money), "notes": ", ".join(notes),
+            "money": round(money), "notes": ", ".join(notes), "adjust": adjust,
         })
 
     rows.sort(key=lambda r: (r["rating"], r["o35"]), reverse=True)
-    show = rows[:top]
+    show = rows[:min(top, 10)]
     price = lambda p: f"{p:.2f}" if p else " -- "
     print(f"Rated {len(rows)} games ({dropped_youth} women's/youth games left out, "
           f"{dropped_thin} with no usable prices).\n")
-    print("=== MOST LIKELY GOALS GAMES (no value check - these are the likeliest, not the best prices) ===")
+    print(f"=== TOP {len(show)} GAMES IN DETAIL (no value check - these are the likeliest, not the best prices) ===")
     print("Rating = Over 3.5 chance, +/- for how far we trust it. Fair = the price that chance is worth;")
     print("a bookmaker price above fair is a bonus, below fair means you pay for the likelihood.\n")
     for i, r in enumerate(show, 1):
@@ -540,9 +541,19 @@ def likely(cfg, hours, top):
               f" | O4.5 {r['o45']:.0%} fair {1 / r['o45']:.2f} (Betfair {price(r['o45_price'])})"
               f" | O5.5 {r['o55']:.0%} fair {1 / r['o55']:.2f}")
         print(f"      goals expected {r['xg']:.1f} | matched EUR {r['money']:,}" + (f" | {r['notes']}" if r["notes"] else ""))
-    for line, key in ((4.5, "o45"), (5.5, "o55")):
-        best = sorted(rows, key=lambda r: r[key], reverse=True)[:5]
-        print(f"\nTop 5 for Over {line}: " + "; ".join(f"{r['match']} {r[key]:.0%}" for r in best))
+
+    # One flat list of every over bet (3.5, 4.5, 5.5), each rated on its own chance.
+    bets = []
+    for r in rows:
+        for line, key, pkey in ((3.5, "o35", "o35_price"), (4.5, "o45", "o45_price"), (5.5, "o55", "o55_price")):
+            bets.append((max(1.0, min(10.0, r[key] * 10 + r["adjust"])), line, r, r[key], r.get(pkey)))
+    bets.sort(key=lambda b: (b[0], b[3]), reverse=True)
+    print(f"\n=== THE WEEKEND OVERS LIST - every over bet rated 1-10 (top {top}) ===")
+    print(f"{'#':>2}  {'rate':>4}  {'kick-off':<9}  {'bet':<9}  {'chance':>6}  {'fair':>5}  {'Betfair':>7}  match")
+    for i, (rate, line, r, ch, bf) in enumerate(bets[:top], 1):
+        print(f"{i:>2}  {rate:>4.1f}  {r['kickoff']:<9}  Over {line:<4}  {ch:>6.0%}  {1 / ch:>5.2f}  {price(bf):>7}  "
+              f"{r['match']} [{r['competition']}]")
+    print("Only bet 6.5+ ratings. Over 4.5 / 5.5 rate low because they usually lose - that is the honest number.")
 
     out_dir = os.path.join(HERE, "output")
     os.makedirs(out_dir, exist_ok=True)
