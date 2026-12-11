@@ -396,8 +396,8 @@ When a holding or a candidate moves sharply, find the reason before judging it:
   30 minutes before to 30 minutes after high-impact US data.
 - **One open pot trade at a time** (swing or day trade). If one is open, the 16:00 scan only
   reports its status.
-- Stocks show "requires W-8BEN" on eToro: the form must be signed in the app before the first
-  stock trade.
+- W-8BEN: not a blocker (11 Dec 2026, account holder: they have traded stocks on eToro a lot). If a stock
+  preview ever reports it, say so, but do not treat stocks as unavailable.
 - Placed only after the account holder's explicit yes. Log in TRADE_LOG.md (eToro daily section,
   marked "PM").
 
@@ -426,7 +426,7 @@ When a holding or a candidate moves sharply, find the reason before judging it:
 - Always pass `account: "demo"` to prepare-trade / prepare-close and to the position reads. Check
   this before every place call. Never place anything on the real account under this section.
 - **At least one demo trade every weekday** (markets open). Markets: NSDQ100 28, SPX500 27, DJ30 29,
-  GER40 32, GOLD 18, OIL 17 and the Mag 7 stocks (demo, so the W-8BEN form does not block it).
+  GER40 32, GOLD 18, OIL 17 and the Mag 7 stocks.
 - **Sizing as if real** so the results carry over: $30 risk per trade, size = $30 ÷ (stop distance +
   spread), margin must fit a $1,000 pot, leverage up to 20x indices/gold, 5x stocks.
 - Which trade:
