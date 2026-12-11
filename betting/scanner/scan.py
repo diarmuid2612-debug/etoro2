@@ -12,6 +12,7 @@ Usage (Windows PowerShell, inside this folder):
 import argparse
 import configparser
 import csv
+import re
 import datetime as dt
 import difflib
 import getpass
@@ -66,7 +67,7 @@ def find_team(name, teams):
     key = name.strip().lower()
     if key in teams:
         return key
-    words = set(key.replace("-", " ").split())
+    words = set(re.sub(r"[^a-z0-9 ]", " ", key.replace("-", " ")).split())
     # Never map youth, reserve or women's sides onto a senior team's data.
     if words & {"u18", "u19", "u20", "u21", "u23", "ii", "b", "w", "women", "reserves", "res", "jong"}:
         return None
@@ -314,6 +315,7 @@ def apply_review_rules(rows, rules):
     over25 = {r["match"]: r["blended_chance"] for r in rows if r["bet"] == "Over 2.5"}
     for r in rows:
         r["blocked"] = ""
+        r["strong_game"] = (not r["european"]) and over25.get(r["match"], 0) >= strong_game
         if not r["pass"]:
             continue
         side = r["bet"].split()[0]
@@ -354,6 +356,14 @@ def report(rows, skipped, cfg):
         print("\nOver 1.5 lines for accas (study - model vs market, not value bets):")
         for r in acca[:12]:
             print(f"{r['kickoff']}  {r['match']:<34} Over 1.5  @ {r['price']:<5} model {r['model_chance']:.0%} vs market {r['market_chance']:.0%}")
+    strong = sorted((r for r in rows if r["bet"] == "Over 3.5" and r.get("strong_game")),
+                    key=lambda r: -r["blended_chance"])
+    if strong:
+        print("\nStrong goals games (3+ goals at least 65%) - Over 3.5 price and chance (model+market):")
+        for r in strong[:12]:
+            fair = 1 / r["blended_chance"]
+            print(f"{r['kickoff']}  {r['match']:<34} Over 3.5 @ {r['price']:<5} chance {r['blended_chance']:.0%} "
+                  f"(fair {fair:.2f})  model {r['model_chance']:.0%} vs market {r['market_chance']:.0%}")
     blocked = [r for r in rows if r.get("blocked")]
     if blocked:
         print(f"\nPassed on value but blocked by the review rules ({len(blocked)}, study only):")
