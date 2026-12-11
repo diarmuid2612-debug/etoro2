@@ -24,6 +24,18 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   waiting orders (BTC 57,500 and 50,500 plus the existing 54,000; HYPE 57.00; no NEAR/SUI), half held as cash
   for the green light, then BTC at market (mostly BTC, a slice of HYPE). Every order still needs a yes.
 
+## Deposit plan for the coming weeks (11 Dec 2026, account holder: "add to HYPE and BTC")
+
+- Holdings across platforms (account holder, 11 Dec): NEAR €1,040, DRV €874 (Coinbase), SUI €846, HYPE €571 (≈€3,331
+  in alts) plus BTC ≈€690 on eToro. Alt targets: HYPE 40 / SUI 30 / NEAR 20 / DRV 10; BTC should become the 40–50% anchor.
+- Each deposit (all 1x, no stops, long-term; every order still needs a yes, shown as a preview):
+  **BTC ~60%** in thirds: ~⅓ at 44,000 (or at market if near it), ⅓ MIT 40,500, ⅓ MIT 35,000.
+  **HYPE ~30%**: half at ~60–62 (market if there), half MIT 55.50 (then 52.00).
+  **SUI ~10%**: MIT 0.50 (then 0.42). **NEAR: hold, no adds** (overweight). Market Light still red, so keep some
+  cash back for the green light if the deposit is large.
+- DRV: trim ~€400–500 into HYPE over 1–2 weeks, selling DRV slices into strength at ~0.38–0.42 (account holder does
+  this on Coinbase by hand); target DRV ~10–12%.
+
 ## 1. The chart sets the stop
 
 - Before any trade, read the daily chart and find the relevant structure:
