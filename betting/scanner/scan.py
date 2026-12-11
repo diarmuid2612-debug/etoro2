@@ -22,6 +22,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MARKETS = {"OVER_UNDER_15": 1.5, "OVER_UNDER_25": 2.5, "OVER_UNDER_35": 3.5, "OVER_UNDER_45": 4.5}
+# Lines used by --likely (no value maths, just which games are most likely to have lots of goals)
+LIKELY_MARKETS = {"OVER_UNDER_25": 2.5, "OVER_UNDER_35": 3.5, "OVER_UNDER_45": 4.5, "OVER_UNDER_55": 5.5}
 BOOK_CHUNK = 40  # keeps each listMarketBook request under Betfair's data-weight limit
 
 
@@ -63,13 +65,21 @@ def load_teams(path):
     return teams
 
 
+YOUTH_WORDS = {"u18", "u19", "u20", "u21", "u23", "ii", "b", "w", "women", "reserves", "res", "jong"}
+
+
+def is_youth_or_women(text):
+    words = set(re.sub(r"[^a-z0-9 ]", " ", text.lower().replace("-", " ")).split())
+    return bool(words & YOUTH_WORDS) or "women" in text.lower()
+
+
 def find_team(name, teams):
     key = name.strip().lower()
     if key in teams:
         return key
     words = set(re.sub(r"[^a-z0-9 ]", " ", key.replace("-", " ")).split())
     # Never map youth, reserve or women's sides onto a senior team's data.
-    if words & {"u18", "u19", "u20", "u21", "u23", "ii", "b", "w", "women", "reserves", "res", "jong"}:
+    if words & YOUTH_WORDS:
         return None
     match = difflib.get_close_matches(key, teams.keys(), n=1, cutoff=0.8)
     if match:
@@ -147,7 +157,7 @@ def setup_app_key(cfg):
     print("Delayed app key saved to config.ini. Now run: python scan.py")
 
 
-def fetch_markets(client, hours):
+def fetch_markets(client, hours, market_types=None):
     from betfairlightweight import filters
 
     now = dt.datetime.now(dt.timezone.utc)
@@ -156,7 +166,7 @@ def fetch_markets(client, hours):
     start = now
     while start < now + dt.timedelta(hours=hours):
         end = min(start + dt.timedelta(hours=12), now + dt.timedelta(hours=hours))
-        for market_type in MARKETS:
+        for market_type in (market_types or MARKETS):
             mfilter = filters.market_filter(
                 event_type_ids=["1"],  # football
                 market_type_codes=[market_type],
@@ -186,13 +196,11 @@ def fetch_markets(client, hours):
     return catalogue, books
 
 
-def market_line(market_name):
+def market_line(market_name, lines=None):
     """'Over/Under 2.5 Goals' -> 2.5 (None if not one of our lines)."""
-    import re
-
     found = re.search(r"(\d)\.5", market_name or "")
     line = float(found.group(0)) if found else None
-    return line if line in MARKETS.values() else None
+    return line if line in (lines or MARKETS.values()) else None
 
 
 def best_back(runner_book):
@@ -388,6 +396,166 @@ def report(rows, skipped, cfg):
         print(f"\nFull results saved to {out}")
 
 
+# ---------------- most-likely mode (--likely) ----------------
+def total_xg_from_chance(over_chance, line):
+    """Solve the total expected goals that gives this chance of going over the line."""
+    lo, hi = 0.2, 9.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if poisson_at_least(mid, int(line + 0.5)) < over_chance:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def likely(cfg, hours, top):
+    """Rank every game by how likely it is to have 4+ goals. No value maths: this answers
+    'which games are most likely to go Over 3.5 / 4.5 / 5.5?', not 'is the price good?'."""
+    rules = cfg["rules"]
+    shrink = float(rules.get("shrink", 0.75))
+    home_adv = float(rules.get("home_advantage", 1.10))
+    market_weight = float(rules.get("market_weight", 0.7))
+    min_money = float(rules.get("likely_min_money", 20))
+    teams = load_teams(os.path.join(HERE, cfg["files"].get("teams_csv", "teams.csv")))
+    cl_path = os.path.join(HERE, cfg["files"].get("cl_teams_csv", "teams_cl.csv"))
+    cl_teams = load_teams(cl_path) if os.path.exists(cl_path) else {}
+    cl_shrink = float(rules.get("cl_shrink", 0.35))
+
+    client = betfair_client(cfg)
+    catalogue, books = fetch_markets(client, hours, LIKELY_MARKETS)
+    print(f"Fetched {len(catalogue)} over/under markets.\n")
+
+    games = {}
+    for m in catalogue:
+        event = m.event.name
+        if " v " not in event:
+            continue
+        line = market_line(m.market_name, LIKELY_MARKETS.values())
+        book = books.get(m.market_id)
+        if line is None or book is None or getattr(book, "inplay", False) or book.status != "OPEN":
+            continue
+        g = games.setdefault(event, {
+            "match": event, "kickoff": m.market_start_time,
+            "competition": m.competition.name if m.competition else "", "lines": {}})
+        names = {r.selection_id: r.runner_name for r in m.runners}
+        sides = {}
+        for rb in book.runners:
+            label = names.get(rb.selection_id, "")
+            side = "Over" if label.startswith("Over") else "Under" if label.startswith("Under") else None
+            if side:
+                sides[side] = best_back(rb)
+        g["lines"][line] = {"over": sides.get("Over", (None, None)), "under": sides.get("Under", (None, None)),
+                            "matched": book.total_matched or 0}
+
+    rows, dropped_youth, dropped_thin = [], 0, 0
+    for g in games.values():
+        if is_youth_or_women(g["match"] + " " + g["competition"]):
+            dropped_youth += 1
+            continue
+        # Market chance for each line: Over and Under prices with the bookmaker margin removed.
+        market, money = {}, 0
+        for line, d in g["lines"].items():
+            (op, osz), (up, usz) = d["over"], d["under"]
+            # Both sides priced, a sane margin (below 0.98 means a stale, broken book) and real money.
+            if op and up and 0.98 <= 1 / op + 1 / up <= 1.25 and min(osz or 0, usz or 0) >= min_money / 2:
+                market[line] = (1 / op) / (1 / op + 1 / up)
+                money += d["matched"]
+        if not market:
+            dropped_thin += 1
+            continue
+        # One total-goals figure from the most reliable line (2.5 is the busiest market),
+        # used to fill any line Betfair has no fair price for.
+        base = next(l for l in (2.5, 3.5, 4.5, 5.5) if l in market)
+        market_xg = total_xg_from_chance(market[base], base)
+        if market_xg > 6:  # no real football match is priced like this - a broken market
+            dropped_thin += 1
+            continue
+        for line in (3.5, 4.5, 5.5):
+            market.setdefault(line, poisson_at_least(market_xg, int(line + 0.5)))
+
+        # Our own team model, where we have data for both teams.
+        comp = g["competition"].lower()
+        is_euro = any(c in comp for c in ("champions league", "europa league", "conference league"))
+        table, game_shrink = (cl_teams, cl_shrink) if is_euro else (teams, shrink)
+        home_name, away_name = [s.strip() for s in g["match"].split(" v ", 1)]
+        hk, ak = find_team(home_name, table), find_team(away_name, table)
+        model_xg = None
+        if hk and ak and hk != ak and table[hk] is not table[ak] and table[hk]["league"] == table[ak]["league"]:
+            h, a = table[hk], table[ak]
+            if (h["gf"], h["ga"], h["played"]) != (a["gf"], a["ga"], a["played"]):
+                hx, ax = expected_goals((h["played"], h["gf"], h["ga"]), (a["played"], a["gf"], a["ga"]),
+                                        h["league_avg"], game_shrink, home_adv)
+                model_xg = hx + ax
+
+        chance = {}
+        for line in (3.5, 4.5, 5.5):
+            if model_xg is None:
+                chance[line] = market[line]
+            else:
+                model = poisson_at_least(model_xg, int(line + 0.5))
+                chance[line] = (1 - market_weight) * model + market_weight * market[line]
+        gap = None if model_xg is None else (poisson_at_least(model_xg, 4) - market[3.5]) * 100
+
+        # Rating out of 10: the Over 3.5 chance, adjusted for how much we trust it.
+        rating, notes = chance[3.5] * 10 + 1, []
+        if model_xg is None:
+            rating -= 0.5
+            notes.append("market only")
+        elif abs(gap) <= 10:
+            rating += 0.5
+            notes.append("model agrees")
+        elif abs(gap) > 20:
+            rating -= 1
+            notes.append(f"model {gap:+.0f}pts off market")
+        if is_euro:
+            rating -= 1
+            notes.append("European (overs 3/9 in review)")
+        if money < 1000:
+            rating -= 0.5
+            notes.append("small market")
+        o35 = g["lines"].get(3.5, {}).get("over", (None, None))[0]
+        rows.append({
+            "rating": max(0.0, min(10.0, rating)),
+            "kickoff": g["kickoff"].strftime("%a %H:%M"),
+            "match": g["match"], "competition": g["competition"],
+            "xg": model_xg if model_xg is not None else market_xg,
+            "o35_price": o35, "o35": chance[3.5],
+            "o45_price": g["lines"].get(4.5, {}).get("over", (None, None))[0], "o45": chance[4.5],
+            "o55_price": g["lines"].get(5.5, {}).get("over", (None, None))[0], "o55": chance[5.5],
+            "money": round(money), "notes": ", ".join(notes),
+        })
+
+    rows.sort(key=lambda r: (r["rating"], r["o35"]), reverse=True)
+    show = rows[:top]
+    price = lambda p: f"{p:.2f}" if p else " -- "
+    print(f"Rated {len(rows)} games ({dropped_youth} women's/youth games left out, "
+          f"{dropped_thin} with no usable prices).\n")
+    print("=== MOST LIKELY GOALS GAMES (no value check - these are the likeliest, not the best prices) ===")
+    print("Rating = Over 3.5 chance, +/- for how far we trust it. Fair = the price that chance is worth;")
+    print("a bookmaker price above fair is a bonus, below fair means you pay for the likelihood.\n")
+    for i, r in enumerate(show, 1):
+        print(f"{i:>2}. {r['rating']:.1f}/10  {r['kickoff']}  {r['match']}  [{r['competition']}]")
+        print(f"      O3.5 {r['o35']:.0%} fair {1 / r['o35']:.2f} (Betfair {price(r['o35_price'])})"
+              f" | O4.5 {r['o45']:.0%} fair {1 / r['o45']:.2f} (Betfair {price(r['o45_price'])})"
+              f" | O5.5 {r['o55']:.0%} fair {1 / r['o55']:.2f}")
+        print(f"      goals expected {r['xg']:.1f} | matched EUR {r['money']:,}" + (f" | {r['notes']}" if r["notes"] else ""))
+    for line, key in ((4.5, "o45"), (5.5, "o55")):
+        best = sorted(rows, key=lambda r: r[key], reverse=True)[:5]
+        print(f"\nTop 5 for Over {line}: " + "; ".join(f"{r['match']} {r[key]:.0%}" for r in best))
+
+    out_dir = os.path.join(HERE, "output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, dt.datetime.now().strftime("likely_%Y%m%d_%H%M.csv"))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["match"])
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: (f"{v:.3f}" if isinstance(v, float) else v) for k, v in r.items()})
+    print(f"\nAll {len(rows)} rated games saved to {path}")
+    return rows
+
+
 def selftest():
     # Feyenoord v Excelsior, 21 Nov: the model gave about 4.8 expected goals and 70% for Over 3.5.
     hxg, axg = expected_goals((12, 36, 17), (12, 16, 29), 1.85, 0.75, 1.10)
@@ -406,8 +574,13 @@ if __name__ == "__main__":
     ap.add_argument("--hours", type=int, default=24, help="look this many hours ahead (default 24)")
     ap.add_argument("--selftest", action="store_true", help="check the model maths without logging in")
     ap.add_argument("--setup-key", action="store_true", help="fetch your delayed app key and save it to config.ini")
+    ap.add_argument("--likely", action="store_true",
+                    help="ignore value: list the games most likely to go Over 3.5 / 4.5 / 5.5")
+    ap.add_argument("--top", type=int, default=20, help="how many games --likely lists (default 20)")
     args = ap.parse_args()
-    if args.selftest:
+    if args.likely:
+        likely(load_config(), args.hours, args.top)
+    elif args.selftest:
         selftest()
     elif args.setup_key:
         setup_app_key(load_config())

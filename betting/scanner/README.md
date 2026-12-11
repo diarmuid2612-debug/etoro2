@@ -39,7 +39,23 @@ Or from PowerShell in this folder:
 ```
 python scan.py              # next 24 hours
 python scan.py --hours 48   # next 48 hours
+python scan.py --likely --hours 80 --top 25   # most likely 4+ goal games, no value check
 ```
+
+### Most-likely mode (`--likely`)
+
+This ignores value. It rates **every** game Betfair prices, including the leagues the team model
+doesn't cover. Women's and youth games are left out, and so are broken markets with one-sided or
+stale prices. Games are ranked by their chance of Over 3.5.
+
+- **Chance**: the margin-free Betfair Over/Under price. Where both teams are in `teams.csv` or
+  `teams_cl.csv`, it is blended 30% model, 70% market.
+- **Rating /10**: Over 3.5 chance × 10, plus 1. Adjustments: +0.5 if model and market agree within
+  10 points; −1 if they differ by more than 20; −0.5 if market only (no team data); −1 for
+  European games (overs won 3 of 9 in the review); −0.5 for small markets (under €1,000 matched).
+- **Fair**: the price the chance is worth. A bookmaker price above fair is a bonus.
+- Over 4.5 and Over 5.5 chances are shown too, with top-5 lists for each. All games go to
+  `output/likely_*.csv`.
 
 The output lists, best first:
 - **Bets that pass the rules**, with price, money available, model chance vs market chance,
