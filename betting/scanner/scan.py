@@ -157,10 +157,10 @@ def setup_app_key(cfg):
     print("Delayed app key saved to config.ini. Now run: python scan.py")
 
 
-def fetch_markets(client, hours, market_types=None):
+def fetch_markets(client, hours, market_types=None, start_at=None):
     from betfairlightweight import filters
 
-    now = dt.datetime.now(dt.timezone.utc)
+    now = start_at or dt.datetime.now(dt.timezone.utc)
     # Betfair returns at most 1000 markets per request, so ask per goal line and per 12-hour window.
     catalogue, seen = [], set()
     start = now
@@ -409,7 +409,18 @@ def total_xg_from_chance(over_chance, line):
     return (lo + hi) / 2
 
 
-def likely(cfg, hours, top):
+def next_weekend():
+    """(start, hours) covering the coming Saturday 00:00 to Monday 00:00 (UTC = Irish time in winter).
+    Run on Saturday or Sunday it starts from now."""
+    now = dt.datetime.now(dt.timezone.utc)
+    days = -1 if now.weekday() == 6 else 5 - now.weekday()  # Sunday: this weekend's Saturday was yesterday
+    saturday = (now + dt.timedelta(days=days)).replace(hour=0, minute=0, second=0, microsecond=0)
+    end = saturday + dt.timedelta(days=2)
+    start = max(now, saturday)
+    return start, max(1, int((end - start).total_seconds() // 3600) + 1)
+
+
+def likely(cfg, hours, top, start_at=None):
     """Rank every game by how likely it is to have 4+ goals. No value maths: this answers
     'which games are most likely to go Over 3.5 / 4.5 / 5.5?', not 'is the price good?'."""
     rules = cfg["rules"]
@@ -423,7 +434,7 @@ def likely(cfg, hours, top):
     cl_shrink = float(rules.get("cl_shrink", 0.35))
 
     client = betfair_client(cfg)
-    catalogue, books = fetch_markets(client, hours, LIKELY_MARKETS)
+    catalogue, books = fetch_markets(client, hours, LIKELY_MARKETS, start_at)
     print(f"Fetched {len(catalogue)} over/under markets.\n")
 
     games = {}
@@ -587,10 +598,17 @@ if __name__ == "__main__":
     ap.add_argument("--setup-key", action="store_true", help="fetch your delayed app key and save it to config.ini")
     ap.add_argument("--likely", action="store_true",
                     help="ignore value: list the games most likely to go Over 3.5 / 4.5 / 5.5")
+    ap.add_argument("--weekend", action="store_true",
+                    help="with --likely: only the coming Saturday and Sunday (ignores --hours)")
     ap.add_argument("--top", type=int, default=20, help="how many games --likely lists (default 20)")
     args = ap.parse_args()
-    if args.likely:
-        likely(load_config(), args.hours, args.top)
+    if args.likely or args.weekend:
+        if args.weekend:
+            start, hrs = next_weekend()
+            print(f"Weekend scan: {start:%a %d %b %H:%M} to Sunday midnight ({hrs} hours).")
+            likely(load_config(), hrs, args.top, start)
+        else:
+            likely(load_config(), args.hours, args.top)
     elif args.selftest:
         selftest()
     elif args.setup_key:

@@ -39,7 +39,8 @@ Or from PowerShell in this folder:
 ```
 python scan.py              # next 24 hours
 python scan.py --hours 48   # next 48 hours
-python scan.py --likely --hours 80 --top 30   # weekend overs list, every over bet rated 1-10
+python scan.py --weekend --top 30            # coming Saturday + Sunday only, every over bet rated 1-10
+python scan.py --likely --hours 14 --top 30   # same list for the next 14 hours
 ```
 
 ### Most-likely mode (`--likely`)
