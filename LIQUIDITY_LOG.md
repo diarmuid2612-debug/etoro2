@@ -212,3 +212,29 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
 - Checklist: DXY <100 ✗; 2y−FF toward 0 ✗ (improving, +65bp); 2s10s steepening ✗; financial conditions ✗ (red);
   excess liquidity turning up ✗; Market Light green ✗. **0 of 6.** No 'trend has turned' buy.
 - Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
+
+### 18 Dec 2026 (weekly) — turn checklist 0 of 6 (two improving)
+- Excess liquidity (ours) **−1.44pp** (16 Dec; proxy 26,087bn, YoY 5.80%, 6m ann 4.58%) vs −1.83 (9 Dec): first
+  improvement in weeks, still below 0. Not yet "turning up" (one week; needs a run of rises).
+- Week of central banks: BoE **held** 4.00% (5–4, surprise; hike was ~80% priced); ECB +25bp to 2.75% (hints the
+  cycle may be over); BoJ +25bp to 1.50% (7–2, no timetable for more). Fed January (26–27 Jan) hike odds **~80–83%**
+  (Polymarket 82.5%, CME FedWatch 80–83%, 17 Dec), up from ~64% early Dec.
+- DXY (eToro USDOLLAR) **105.74** (104.75 last week): rising, above 102. 2-year 4.71 vs fed funds 4.14 = **+57bp**
+  (from +65: narrowing, still far from 0). 2s10s **18bp** (from 15; slightly steeper, not from the front end).
+  HY spread **3.89%** (3.65 → 3.91 → 3.89: widening, just under 4%). BTC ETF weekly flows: not fetched.
+- GMI, Real Vision (as of 18 Dec): no regime state changes (environment risk-on "Expansion · fading"; liquidity rising,
+  decelerating; financial conditions **red** since 25 Sep; rates hikes priced; excess liquidity **scarce**; clock
+  mid-to-late rise). Seasons: US Summer · cooling, tide rising but decelerating, inflation gauge Hot ("the top is
+  forming"); 7 of 16 economies turning to Fall. **Market Light red** (week of 11 Dec, since 13 Nov; today's Friday
+  close gives the next read). Crypto Liquidity Composite −0.68σ (13 Dec, falling); stablecoin 90-day supply −6.67%
+  (8th pct). BTC −2.23σ vs GMI fair value $143,576 (lowest in 5 years); cycle gauge −2.09σ; Mayer 0.66; MVRV 0.90;
+  realized price $49,996.
+- BTC **44,713** (week range 42,451–48,001; last week's close 47,870). Weekly swing low 40,819 (5 Dec). Under the
+  realized price ~50,000, 58,562 (June low), 72,049 (Coutts) and 80,300; ~34% under the 200-week average
+  (~68,200, estimate: 11 Dec ~68,000 plus ~175/week; not recomputed in full).
+- BTC holdings: 7 positions at 1x, 0.017223 BTC, $1,139.29 in, avg 66,149, value $770, **−$369 (−32.4%)**. No BTC
+  orders pending; free cash $0.01.
+- Checklist: DXY <100 ✗ (105.7, rising); 2y−FF toward 0 ✗ (improving, +57bp); 2s10s steepening from the front end ✗;
+  financial conditions ✗ (GMI red); excess liquidity turning up ✗ (first uptick, −1.44); Market Light green ✗.
+  **0 of 6.** No 'trend has turned' buy.
+- Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
