@@ -33,8 +33,10 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   **HYPE ~30%**: half at ~60–62 (market if there), half MIT 55.50 (then 52.00).
   **SUI ~10%**: MIT 0.50 (then 0.42). **NEAR: hold, no adds** (overweight). Market Light still red, so keep some
   cash back for the green light if the deposit is large.
-- DRV: trim ~€400–500 into HYPE over 1–2 weeks, selling DRV slices into strength at ~0.38–0.42 (account holder does
-  this on Coinbase by hand); target DRV ~10–12%.
+- DRV (changed 19 Dec 2026, account holder's yes): KEEP, no trim at 0.38–0.42 and no adds. It is the strongest
+  holding (only one up over 30 days), so new money rebalances the weights instead of selling it. Trim a small
+  slice only if it runs to ~0.45–0.50 and grows to ~30–35% of the alts, or reduce on a daily close below ~0.30
+  (uptrend broken). Account holder does any DRV sale on Coinbase by hand.
 
 ## 1. The chart sets the stop
 
