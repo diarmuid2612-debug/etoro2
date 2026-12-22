@@ -3,7 +3,10 @@
 Runs in the Claude cloud session (no laptop needed). Data: API-Football Pro (key held in the
 session's network settings, never in this repo).
 
-- `python betting/inplay/inplay.py` – live Premier League, Championship, League One, League Two and
+- `python betting/inplay/inplay.py` – **the 15:20 view**: top 3 Over 3.5 games judged only on the
+  play so far (xG and shots, pulled toward a typical game in that league - no team history), each
+  with the live price and whether our chance is better than it. Logged like the full view.
+- `--full` – live Premier League, Championship, League One, League Two and
   Scottish Premiership games: score, xG, shots on target, corners, live Over 2.5/3.5/4.5 prices,
   our chance for each line, and up to 3 flagged test picks. Every line is appended to `log.csv`.
 - `--settle` – fills in final scores for logged lines.

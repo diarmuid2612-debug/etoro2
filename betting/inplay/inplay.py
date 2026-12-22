@@ -1,6 +1,7 @@
 """In-play goals check (runs in the cloud session, reads API-Football).
 
-    python betting/inplay/inplay.py              # live games in the default leagues, ranked, logged
+    python betting/inplay/inplay.py              # 15:20 view: top 3 Over 3.5 on this game's play only
+    python betting/inplay/inplay.py --full       # every live game, all lines, with our pre-match model
     python betting/inplay/inplay.py --all        # any live game API-Football has stats for (testing)
     python betting/inplay/inplay.py --settle     # fill in final scores for logged checks
     python betting/inplay/inplay.py --report     # how the flagged picks have done so far
@@ -113,6 +114,11 @@ def live_over_prices(odds_entry, max_age_min=3):
     return best
 
 
+def league_average_goals(league_name, teams):
+    avgs = [t["league_avg"] for t in teams.values() if t["league"] == league_name]
+    return 2 * avgs[0] if avgs else 2.7
+
+
 def pre_match_goals(home, away, league_name, teams):
     """Total goals our pre-match team model expects, or twice the league average."""
     hk, ak = scan.find_team(home, teams), scan.find_team(away, teams)
@@ -125,9 +131,11 @@ def pre_match_goals(home, away, league_name, teams):
     return (2 * avgs[0], "league avg") if avgs else (2.7, "default")
 
 
-def rate_game(minute, goals_now, live_xg, pre_goals):
+def rate_game(minute, goals_now, live_xg, pre_goals, live_half_weight_at=60):
+    """live_half_weight_at: minute at which the live rate counts 50%. 60 for the full view;
+    20 for the 20-minute view (live play counts 50% at 20', pulled toward a typical league game)."""
     remaining = max(0.0, 94 - minute)  # ~4 minutes of stoppage time in total
-    w_live = minute / (minute + 60) if minute > 0 else 0
+    w_live = minute / (minute + live_half_weight_at) if minute > 0 else 0
     rate = (1 - w_live) * pre_goals / 94 + w_live * (live_xg / max(minute, 1))
     still_to_come = rate * remaining
     chances = {}
@@ -137,7 +145,7 @@ def rate_game(minute, goals_now, live_xg, pre_goals):
     return still_to_come, chances
 
 
-def check(leagues, show_all):
+def check(leagues, show_all, live_only=True):
     teams = scan.load_teams(os.path.join(HERE, "..", "scanner", "teams.csv"))
     league_names = dict(DEFAULT_LEAGUES)
     live = get("fixtures", live="all" if show_all else "-".join(str(l) for l in leagues))
@@ -167,8 +175,12 @@ def check(leagues, show_all):
             continue
         (xh, src), (xa, _) = chance_quality(sh), chance_quality(sa)
         lname = league_names.get(f["league"]["id"], f["league"]["name"])
-        pre, pre_src = pre_match_goals(home["name"], away["name"], lname, teams)
-        to_come, chances = rate_game(minute, hg + ag, xh + xa, pre)
+        if live_only:  # only this game's play so far, pulled toward a typical game in the league
+            pre, pre_src = league_average_goals(lname, teams), "league avg"
+            to_come, chances = rate_game(minute, hg + ag, xh + xa, pre, live_half_weight_at=20)
+        else:
+            pre, pre_src = pre_match_goals(home["name"], away["name"], lname, teams)
+            to_come, chances = rate_game(minute, hg + ag, xh + xa, pre)
         prices = live_over_prices(odds.get(fid, {}))
         reds = int((stat(sh, "Red Cards") or 0) + (stat(sa, "Red Cards") or 0))
         game = {"match": f"{home['name']} v {away['name']}", "league": lname, "minute": minute,
@@ -197,6 +209,10 @@ def check(leagues, show_all):
         printed.append(game)
 
     printed.sort(key=lambda g: g["final"], reverse=True)
+    if live_only:
+        write_log(rows)
+        top3_over35(printed, now, skipped)
+        return
     if skipped:
         print("Skipped (bad data): " + "; ".join(skipped) + "\n")
     print(f"IN-PLAY GOALS CHECK  {now} UTC  ({len(printed)} live games with stats)\n")
@@ -219,13 +235,45 @@ def check(leagues, show_all):
     if not flags:
         print("  none - no line is 10%+ better than its price")
 
+    write_log(rows)
+    print(f"\nLogged {len(rows)} lines to {os.path.relpath(LOG)}")
+
+
+def write_log(rows):
     new = not os.path.exists(LOG)
     with open(LOG, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=LOG_FIELDS)
         if new:
             w.writeheader()
         w.writerows(rows)
-    print(f"\nLogged {len(rows)} lines to {os.path.relpath(LOG)}")
+
+
+def top3_over35(games, now, skipped):
+    """The 15:20 view: the three likeliest Over 3.5 games on this game's play so far."""
+    cands = []
+    for g in games:
+        for line, ours, price, flagged in g["lines"]:
+            if line == 3.5:
+                cands.append((ours, price, g))
+    cands.sort(key=lambda c: c[0], reverse=True)
+    print(f"TOP 3 OVER 3.5 - first {max((g['minute'] for g in games), default=0)} mins only  ({now} UTC, "
+          f"{len(games)} live games checked)\n")
+    for i, (ours, price, g) in enumerate(cands[:3], 1):
+        if price:
+            verdict = ("BETTER than the price" if ours * price >= FLAG_VALUE else
+                       "about the price" if ours * price >= 0.95 else "WORSE than the price - skip")
+            p = f"{price:.2f} (price says {1 / price:.0%}) -> {verdict}"
+        else:
+            p = "no live price yet"
+        print(f"{i}. {g['match']}  {g['minute']}'  {g['score']}   [{g['league']}]")
+        print(f"   Over 3.5: our chance {ours:.0%} | live {p}")
+        print(f"   xG {g['xg'][0]:.2f}-{g['xg'][1]:.2f} | on target {g['sot'][0]}-{g['sot'][1]} | shots "
+              f"{g['shots'][0]}-{g['shots'][1]} | corners {g['corners']}" + (" | RED CARD" if g["reds"] else ""))
+    if not cands:
+        print("No live game still needs goals for Over 3.5 with a usable stats feed.")
+    if skipped:
+        print("\nSkipped (bad data): " + "; ".join(skipped))
+    print("\nTest picks - no stake until the log shows they beat the prices.")
 
 
 def settle():
@@ -270,6 +318,8 @@ def report():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--all", action="store_true", help="every live game with stats, not just the default leagues")
+    ap.add_argument("--full", action="store_true",
+                    help="full table with all lines, using our pre-match team model as well (default: top 3 Over 3.5 on live play only)")
     ap.add_argument("--settle", action="store_true", help="fill in final scores in the log")
     ap.add_argument("--report", action="store_true", help="results of logged checks so far")
     a = ap.parse_args()
@@ -278,4 +328,4 @@ if __name__ == "__main__":
     elif a.report:
         report()
     else:
-        check(list(DEFAULT_LEAGUES), a.all)
+        check(list(DEFAULT_LEAGUES), a.all, live_only=not a.full)
