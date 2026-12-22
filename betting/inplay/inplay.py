@@ -145,7 +145,7 @@ def rate_game(minute, goals_now, live_xg, pre_goals, live_half_weight_at=60):
     return still_to_come, chances
 
 
-def check(leagues, show_all, live_only=True):
+def check(leagues, show_all, live_only=True, top=3):
     teams = scan.load_teams(os.path.join(HERE, "..", "scanner", "teams.csv"))
     league_names = dict(DEFAULT_LEAGUES)
     live = get("fixtures", live="all" if show_all else "-".join(str(l) for l in leagues))
@@ -211,7 +211,7 @@ def check(leagues, show_all, live_only=True):
     printed.sort(key=lambda g: g["final"], reverse=True)
     if live_only:
         write_log(rows)
-        top3_over35(printed, now, skipped)
+        top_over35(printed, now, skipped, top)
         return
     if skipped:
         print("Skipped (bad data): " + "; ".join(skipped) + "\n")
@@ -248,24 +248,32 @@ def write_log(rows):
         w.writerows(rows)
 
 
-def top3_over35(games, now, skipped):
-    """The 15:20 view: the three likeliest Over 3.5 games on this game's play so far."""
+def rating(ours, price):
+    """Out of 10: our Over 3.5 chance x 10, +1 if 10%+ better than the price, -1 if worse than it."""
+    r = ours * 10
+    if price:
+        r += 1 if ours * price >= FLAG_VALUE else (-1 if ours * price < 0.95 else 0)
+    return max(1.0, min(10.0, r))
+
+
+def top_over35(games, now, skipped, top=3):
+    """The 15:25 view: the likeliest Over 3.5 games on this game's play so far, rated out of 10."""
     cands = []
     for g in games:
         for line, ours, price, flagged in g["lines"]:
             if line == 3.5:
                 cands.append((ours, price, g))
-    cands.sort(key=lambda c: c[0], reverse=True)
-    print(f"TOP 3 OVER 3.5 - first {max((g['minute'] for g in games), default=0)} mins only  ({now} UTC, "
+    cands.sort(key=lambda c: (rating(c[0], c[1]), c[0]), reverse=True)
+    print(f"TOP {top} OVER 3.5 - first {max((g['minute'] for g in games), default=0)} mins only  ({now} UTC, "
           f"{len(games)} live games checked)\n")
-    for i, (ours, price, g) in enumerate(cands[:3], 1):
+    for i, (ours, price, g) in enumerate(cands[:top], 1):
         if price:
             verdict = ("BETTER than the price" if ours * price >= FLAG_VALUE else
                        "about the price" if ours * price >= 0.95 else "WORSE than the price - skip")
             p = f"{price:.2f} (price says {1 / price:.0%}) -> {verdict}"
         else:
             p = "no live price yet"
-        print(f"{i}. {g['match']}  {g['minute']}'  {g['score']}   [{g['league']}]")
+        print(f"{i}. {rating(ours, price):.1f}/10  {g['match']}  {g['minute']}'  {g['score']}   [{g['league']}]")
         print(f"   Over 3.5: our chance {ours:.0%} | live {p}")
         print(f"   xG {g['xg'][0]:.2f}-{g['xg'][1]:.2f} | on target {g['sot'][0]}-{g['sot'][1]} | shots "
               f"{g['shots'][0]}-{g['shots'][1]} | corners {g['corners']}" + (" | RED CARD" if g["reds"] else ""))
@@ -320,6 +328,7 @@ if __name__ == "__main__":
     ap.add_argument("--all", action="store_true", help="every live game with stats, not just the default leagues")
     ap.add_argument("--full", action="store_true",
                     help="full table with all lines, using our pre-match team model as well (default: top 3 Over 3.5 on live play only)")
+    ap.add_argument("--top", type=int, default=3, help="how many Over 3.5 games the default view lists")
     ap.add_argument("--settle", action="store_true", help="fill in final scores in the log")
     ap.add_argument("--report", action="store_true", help="results of logged checks so far")
     a = ap.parse_args()
@@ -328,4 +337,4 @@ if __name__ == "__main__":
     elif a.report:
         report()
     else:
-        check(list(DEFAULT_LEAGUES), a.all, live_only=not a.full)
+        check(list(DEFAULT_LEAGUES), a.all, live_only=not a.full, top=a.top)
