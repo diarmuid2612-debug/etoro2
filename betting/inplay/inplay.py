@@ -10,11 +10,13 @@ The API key is injected by the session's network proxy; it is never stored here.
 
 How a game is rated
 -------------------
-goals still to come = remaining minutes x a scoring rate that blends
-  * the pre-match rate (our team model from betting/scanner/teams.csv, or the league average), and
-  * the live rate (expected goals so far per minute; shots-based estimate where xG is missing),
-weighting the live rate more as the game goes on (25% at 20 mins, 50% at 60 mins).
-The chance of each Over line then comes from a Poisson count of the goals still needed.
+goals still to come = the goals the bookmakers expected before kick-off (Over 2.5 prices, margin
+removed; our team model or the league average if no prices) for the part of the game left
+(55.5% of goals come after half-time), scaled by this game's PACE: its xG so far against what was
+expected by now. Pace counts 36% at 25 mins and 50% at 45 mins. The chance of each Over line then
+comes from a Poisson count of the goals still needed. Games before 15 mins are not rated.
+So our chance differs from the market only where the game's chances so far differ from what the
+market expected, which is the in-play edge being tested.
 
 "Our chance" is compared with the live price. A line is FLAGGED when our chance x price >= 1.10
 (10% better than the price) at a price between 1.30 and 6.0. This is a TEST, not a proven edge:
@@ -115,6 +117,8 @@ def live_over_prices(odds_entry, max_age_min=3):
 
 
 def league_average_goals(league_name, teams):
+    if league_name in LEAGUE_AVG_OVERRIDE:
+        return LEAGUE_AVG_OVERRIDE[league_name]
     avgs = [t["league_avg"] for t in teams.values() if t["league"] == league_name]
     return 2 * avgs[0] if avgs else 2.7
 
@@ -131,18 +135,45 @@ def pre_match_goals(home, away, league_name, teams):
     return (2 * avgs[0], "league avg") if avgs else (2.7, "default")
 
 
-def rate_game(minute, goals_now, live_xg, pre_goals, live_half_weight_at=60):
-    """live_half_weight_at: minute at which the live rate counts 50%. 60 for the full view;
-    20 for the 20-minute view (live play counts 50% at 20', pulled toward a typical league game)."""
-    remaining = max(0.0, 94 - minute)  # ~4 minutes of stoppage time in total
+SECOND_HALF_SHARE = 0.555  # share of goals scored after half-time (3,268 UK games, 2025-27)
+LIVE_HALF_WEIGHT_AT = 45   # minute at which this game's own play counts 50%
+MIN_MINUTE = 15            # too early to rate before this
+LEAGUE_AVG_OVERRIDE = {"EFL Trophy": 3.85}  # season average, not in teams.csv
+
+
+def share_played(minute):
+    """Share of a typical game's goals already 'used up' by this minute (2nd half scores more)."""
+    first = (1 - SECOND_HALF_SHARE) * min(minute, 45) / 45
+    second = SECOND_HALF_SHARE * max(0, min(minute, 94) - 45) / 49
+    return first + second
+
+
+def rate_game(minute, goals_now, live_xg, pre_goals, live_half_weight_at=LIVE_HALF_WEIGHT_AT):
+    """Goals still to come = pre-match expectation for the rest of the game, adjusted by how this
+    game's chances (xG per minute) compare with that expectation so far."""
+    played = share_played(minute)
+    expected_so_far = pre_goals * played
     w_live = minute / (minute + live_half_weight_at) if minute > 0 else 0
-    rate = (1 - w_live) * pre_goals / 94 + w_live * (live_xg / max(minute, 1))
-    still_to_come = rate * remaining
+    if expected_so_far > 0:
+        pace = (1 - w_live) + w_live * (live_xg / expected_so_far)  # 1.0 = running as expected
+    else:
+        pace = 1.0
+    still_to_come = pre_goals * (1 - played) * max(0.3, pace)
     chances = {}
     for line in LINES:
         need = int(line + 0.5) - goals_now
         chances[line] = 1.0 if need <= 0 else scan.poisson_at_least(still_to_come, need)
     return still_to_come, chances
+
+
+def market_pre_goals(fixture_id):
+    """Total goals the bookmakers expected before kick-off (Over 2.5, margin removed), or None."""
+    from prematch import market_chances  # local import: prematch imports this module
+    resp = get("odds", fixture=fixture_id, bet=5)
+    if not resp:
+        return None
+    market, _, _ = market_chances(resp[0]["bookmakers"])
+    return scan.total_xg_from_chance(market[2.5], 2.5) if 2.5 in market else None
 
 
 def check(leagues, show_all, live_only=True, top=3):
@@ -170,17 +201,22 @@ def check(leagues, show_all, live_only=True, top=3):
             continue  # no stats feed for this game
         shots_total = (stat(sh, "Total Shots") or 0) + (stat(sa, "Total Shots") or 0)
         sot_total = (stat(sh, "Shots on Goal") or 0) + (stat(sa, "Shots on Goal") or 0)
+        if minute < MIN_MINUTE:
+            continue
         if (minute >= 15 and shots_total == 0) or sot_total < hg + ag - 1:
             skipped.append(f"{home['name']} v {away['name']} ({minute}' {hg}-{ag}: stats feed looks incomplete)")
             continue
         (xh, src), (xa, _) = chance_quality(sh), chance_quality(sa)
         lname = league_names.get(f["league"]["id"], f["league"]["name"])
-        if live_only:  # only this game's play so far, pulled toward a typical game in the league
-            pre, pre_src = league_average_goals(lname, teams), "league avg"
-            to_come, chances = rate_game(minute, hg + ag, xh + xa, pre, live_half_weight_at=20)
-        else:
+        if show_all and f["league"]["id"] not in DEFAULT_LEAGUES:
+            lname = f"{lname} ({f['league']['country']})"
+        # starting point: what the bookmakers expected before kick-off; else our model / league average
+        pre, pre_src = market_pre_goals(fid), "market pre-match"
+        if pre is None:
             pre, pre_src = pre_match_goals(home["name"], away["name"], lname, teams)
-            to_come, chances = rate_game(minute, hg + ag, xh + xa, pre)
+            if pre_src != "model":
+                pre, pre_src = league_average_goals(lname, teams), "league avg"
+        to_come, chances = rate_game(minute, hg + ag, xh + xa, pre)
         prices = live_over_prices(odds.get(fid, {}))
         reds = int((stat(sh, "Red Cards") or 0) + (stat(sa, "Red Cards") or 0))
         game = {"match": f"{home['name']} v {away['name']}", "league": lname, "minute": minute,

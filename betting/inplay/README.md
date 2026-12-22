@@ -15,3 +15,28 @@ session's network settings, never in this repo).
 A line is flagged when our chance x price >= 1.10 at a price of 1.30–6.0. **This is an untested
 idea.** Treat flagged picks as paper bets until the report shows them beating their prices over
 enough games (aim for 50+ flagged lines).
+
+## Saturday 3pm overs treble (`treble.py`)
+
+Run at about 14:05, once the team sheets are out:
+
+    python betting/inplay/treble.py 2026-12-26
+
+Prices every 3pm game in the Premier League, EFL, National League and Scottish leagues, checks each
+side's starting XI against its regulars (3+ starts in the last 5 league games), and picks:
+
+* **Main** – Over 2.5 treble, legs priced 1.40–2.30, biggest edge first (one leg per game).
+* **Bigger payout** – Over 3.5 treble, legs priced 2.00–4.00.
+
+A missing regular keeper (+8%) or defenders (+4% each) raise the opponent's expected goals; missing
+regular forwards (−5% each) lower the team's own. These sizes are starting guesses: every treble is
+logged to `treble_log.csv` with the team news, so `--settle` and `--report` show whether it works.
+`--legs 4` builds a four-fold, `--no-news` skips the line-up check.
+
+## In-play model (December 2026 change)
+
+The live check now starts from the bookmakers' own pre-match expectation and only moves away from it
+when the game's xG so far runs ahead of or behind that expectation (55.5% of goals come after
+half-time, which is allowed for). The old version started from a league average and let 20 minutes of
+play dominate, which left it 15–40 points below the market in every game of the 22 Dec trial.
+Games before 15 minutes are no longer rated.
