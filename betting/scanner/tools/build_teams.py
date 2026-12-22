@@ -73,7 +73,7 @@ for code, lg in LEAGUES.items():
         if len(recent) == 5:
             shots = [round(sum(g[3] for g in recent) / 5, 1), round(sum(g[4] for g in recent) / 5, 1),
                      sum(g[1] for g in recent), sum(g[2] for g in recent)]
-        for name in ALIAS.get(t, [t]):
+        for name in dict.fromkeys([t] + ALIAS.get(t, [])):  # keep football-data's own name too
             rows.append([name, lg, *st[t], avg, "", last.isoformat(), *shots, conv])
     print(f"{lg}: {len(st)} teams, {games} games, avg {avg}, goals per shot on target {conv}, as of {last}")
 with open(out, "w", newline="", encoding="utf-8") as f:
