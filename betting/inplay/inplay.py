@@ -39,7 +39,7 @@ DEFAULT_LEAGUES = {39: "Premier League", 40: "Championship", 41: "League One", 4
                    179: "Scottish Premiership"}
 LOG = os.path.join(HERE, "log.csv")
 LOG_FIELDS = ["checked_at", "fixture_id", "league", "match", "minute", "score", "xg_home", "xg_away",
-              "sot_home", "sot_away", "shots_home", "shots_away", "corners", "red_cards", "xg_source",
+              "sot_home", "sot_away", "shots_home", "shots_away", "box_home", "box_away", "corners", "red_cards", "xg_source",
               "pre_match_goals", "expected_final", "line", "our_chance", "price", "price_chance",
               "flagged", "final_score", "won"]
 FLAG_VALUE, MIN_PRICE, MAX_PRICE = 1.10, 1.30, 6.0
@@ -201,6 +201,8 @@ def check(leagues, show_all, live_only=True, top=3):
                          "minute": minute, "score": game["score"], "xg_home": round(xh, 2),
                          "xg_away": round(xa, 2), "sot_home": game["sot"][0], "sot_away": game["sot"][1],
                          "shots_home": game["shots"][0], "shots_away": game["shots"][1],
+                         "box_home": int(stat(sh, "Shots insidebox") or 0),
+                         "box_away": int(stat(sa, "Shots insidebox") or 0),
                          "corners": game["corners"], "red_cards": reds, "xg_source": src,
                          "pre_match_goals": round(pre, 2), "expected_final": round(game["final"], 2),
                          "line": line, "our_chance": round(ours, 3), "price": price or "",
