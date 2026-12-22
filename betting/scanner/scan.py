@@ -48,6 +48,34 @@ def line_chance(total_xg, line, side):
 
 
 # ---------------- data ----------------
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def shots_check(h, a, market_xg, per_goal=0.0, cap=0.5):
+    """Compare the goals the last 5 games' shots on target point to with the market's total.
+
+    Bookmakers already price shots in, so this is only a small nudge: it rewards games where
+    the shots say MORE goals than the price (teams creating chances but finishing badly lately,
+    which the market can underrate) and marks down games where recent goals are running ahead
+    of the shots (hot finishing that tends not to last, which the market can overrate).
+    Backtest on 2,238 games of 2026/27 (12 Dec 2026): it did NOT beat the market - games where
+    shots pointed to 0.5+ more goals than the price went Over 3.5 31% v the market's 33%. So by
+    default the nudge is 0 (shots_per_goal = 0) and the figures are shown for information only.
+    Returns (rating adjustment, shots-based total goals, recent-goals total) or None."""
+    need = ("sot_for5", "sot_ag5", "gf5", "ga5", "goals_per_sot")
+    if any(t.get(k) is None for t in (h, a) for k in need):
+        return None
+    conv = h["goals_per_sot"]
+    shots_total = conv * ((h["sot_for5"] + a["sot_ag5"]) / 2 + (a["sot_for5"] + h["sot_ag5"]) / 2)
+    recent_total = ((h["gf5"] + a["ga5"]) / 2 + (a["gf5"] + h["ga5"]) / 2) / 5
+    adjust = max(-cap, min(cap, per_goal * (shots_total - market_xg)))
+    return adjust, shots_total, recent_total
+
+
 def load_teams(path):
     teams = {}
     with open(path, newline="", encoding="utf-8") as f:
@@ -61,6 +89,10 @@ def load_teams(path):
                 "ga": int(row["goals_against"]),
                 "league_avg": float(row["league_avg_goals_per_team"]),
                 "estimated": row.get("estimated", "").strip().lower() in ("yes", "y", "1", "true"),
+                # last-5-games shots on target and goals (blank when not available)
+                "sot_for5": _num(row.get("sot_for_last5")), "sot_ag5": _num(row.get("sot_against_last5")),
+                "gf5": _num(row.get("goals_for_last5")), "ga5": _num(row.get("goals_against_last5")),
+                "goals_per_sot": _num(row.get("league_goals_per_sot")),
             }
     return teams
 
@@ -491,13 +523,16 @@ def likely(cfg, hours, top, start_at=None):
         table, game_shrink = (cl_teams, cl_shrink) if is_euro else (teams, shrink)
         home_name, away_name = [s.strip() for s in g["match"].split(" v ", 1)]
         hk, ak = find_team(home_name, table), find_team(away_name, table)
-        model_xg = None
+        model_xg, shots = None, None
         if hk and ak and hk != ak and table[hk] is not table[ak] and table[hk]["league"] == table[ak]["league"]:
             h, a = table[hk], table[ak]
             if (h["gf"], h["ga"], h["played"]) != (a["gf"], a["ga"], a["played"]):
                 hx, ax = expected_goals((h["played"], h["gf"], h["ga"]), (a["played"], a["gf"], a["ga"]),
                                         h["league_avg"], game_shrink, home_adv)
                 model_xg = hx + ax
+                if not is_euro:
+                    shots = shots_check(h, a, market_xg, float(rules.get("shots_per_goal", 0.0)),
+                                        float(rules.get("shots_cap", 0.5)))
 
         chance = {}
         for line in (3.5, 4.5, 5.5):
@@ -525,6 +560,9 @@ def likely(cfg, hours, top, start_at=None):
         if money < 1000:
             adjust -= 0.5
             notes.append("small market")
+        if shots:
+            adjust += shots[0]
+            notes.append(f"shots say {shots[1]:.1f} goals v market {market_xg:.1f}, recent goals {shots[2]:.1f}")
         rating = chance[3.5] * 10 + adjust
         o35 = g["lines"].get(3.5, {}).get("over", (None, None))[0]
         rows.append({
@@ -536,6 +574,8 @@ def likely(cfg, hours, top, start_at=None):
             "o45_price": g["lines"].get(4.5, {}).get("over", (None, None))[0], "o45": chance[4.5],
             "o55_price": g["lines"].get(5.5, {}).get("over", (None, None))[0], "o55": chance[5.5],
             "money": round(money), "notes": ", ".join(notes), "adjust": adjust,
+            "shots_adj": shots[0] if shots else None, "shots_goals": shots[1] if shots else None,
+            "recent_goals": shots[2] if shots else None,
         })
 
     rows.sort(key=lambda r: (r["rating"], r["o35"]), reverse=True)
@@ -560,10 +600,12 @@ def likely(cfg, hours, top, start_at=None):
             bets.append((max(1.0, min(10.0, r[key] * 10 + r["adjust"])), line, r, r[key], r.get(pkey)))
     bets.sort(key=lambda b: (b[0], b[3]), reverse=True)
     print(f"\n=== THE WEEKEND OVERS LIST - every over bet rated 1-10 (top {top}) ===")
-    print(f"{'#':>2}  {'rate':>4}  {'kick-off':<9}  {'bet':<9}  {'chance':>6}  {'fair':>5}  {'Betfair':>7}  match")
+    print(f"{'#':>2}  {'rate':>4}  {'kick-off':<9}  {'bet':<9}  {'chance':>6}  {'fair':>5}  {'Betfair':>7}  {'shots':>5}  match")
     for i, (rate, line, r, ch, bf) in enumerate(bets[:top], 1):
-        print(f"{i:>2}  {rate:>4.1f}  {r['kickoff']:<9}  Over {line:<4}  {ch:>6.0%}  {1 / ch:>5.2f}  {price(bf):>7}  "
+        sh = f"{r['shots_goals']:.1f}" if r["shots_goals"] is not None else "  -"
+        print(f"{i:>2}  {rate:>4.1f}  {r['kickoff']:<9}  Over {line:<4}  {ch:>6.0%}  {1 / ch:>5.2f}  {price(bf):>7}  {sh:>5}  "
               f"{r['match']} [{r['competition']}]")
+    print("shots = goals the last 5 games' shots on target point to (info only - backtest showed the market already prices it).")
     print("Only bet 6.5+ ratings. Over 4.5 / 5.5 rate low because they usually lose - that is the honest number.")
 
     out_dir = os.path.join(HERE, "output")

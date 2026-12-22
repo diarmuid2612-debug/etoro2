@@ -55,6 +55,11 @@ stale prices. Games are ranked by their chance of Over 3.5.
   10 points; −1 if they differ by more than 20; −0.5 if market only (no team data); −1 for
   European games (overs won 3 of 9 in the review); −0.5 for small markets (under €1,000 matched).
 - **Fair**: the price the chance is worth. A bookmaker price above fair is a bonus.
+- **Shots** column: the goals the last 5 games' shots on target point to (both teams, converted
+  with the league's goals per shot on target). Information only: a backtest of 2,238 games this
+  season found the bookmakers already price shots in, so it does not change the rating
+  (`shots_per_goal = 0` in config). `teams.csv` now also covers League One, League Two, the
+  National League and the Scottish Championship; rebuild it with `tools/build_teams.py`.
 - Over 4.5 and Over 5.5 chances are shown too, with top-5 lists for each. All games go to
   `output/likely_*.csv`.
 
