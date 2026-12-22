@@ -25,7 +25,7 @@ Run at about 14:05, once the team sheets are out:
 Prices every 3pm game in the Premier League, EFL, National League and Scottish leagues, checks each
 side's starting XI against its regulars (3+ starts in the last 5 league games), and picks:
 
-* **Main** – Over 2.5 treble: the 3 games most likely to have goals. Prices play no part in the pick.
+* **Main** – Over 2.5 treble: the 3 games with the most goals expected on OUR numbers (season at venue, whole season, last 5, team news, your `--feel`). No prices in the pick.
 * **Bigger payout** – the same for Over 3.5. (`--value` picks by edge over the price instead.)
 
 A missing regular keeper (+8%) or defenders (+4% each) raise the opponent's expected goals; missing

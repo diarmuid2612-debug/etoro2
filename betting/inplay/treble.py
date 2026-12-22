@@ -1,27 +1,27 @@
-"""Saturday 3pm overs treble, picked after the team sheets are out (about 14:00).
+"""Saturday 3pm overs treble on OUR numbers only - no bookmaker prices in the pick.
 
-    python betting/inplay/treble.py                 # today's 15:00 games
-    python betting/inplay/treble.py 2026-12-26
-    python betting/inplay/treble.py 2026-12-26 --kick 12:30 --legs 4
-    python betting/inplay/treble.py --settle        # fill in results for logged trebles
-    python betting/inplay/treble.py --report        # how the trebles have done
+    python betting/inplay/treble.py 2026-12-26                       # after the team sheets (~14:05)
+    python betting/inplay/treble.py 2026-12-26 --feel "Luton=+15,Celtic=-10"
+    python betting/inplay/treble.py 2026-12-26 --legs 4
+    python betting/inplay/treble.py --settle / --report
 
-For every game:
-  1. Pre-match chance of each Over line = bookmaker prices with the margin removed (Pinnacle, or
-     the average of books), blended 30% with our team model where we have both teams
-     (as prematch.py).
-  2. Team news. Each side's starting XI is compared with its regulars (players who started 3+
-     of its last 5 league games). A regular goalkeeper or regular defenders missing push the
-     opponent's goals up; regular forwards missing push the team's own goals down; 5+ regulars
-     missing is flagged as rotation. The sizes below are STARTING GUESSES, not measured: every
-     treble is logged with the absences so the effect can be measured after a few weeks.
-  3. Edge = our chance - the chance the best price implies.
+Goals expected for each game (all leagues with a table on API-Football, incl. National League and
+Scottish lower leagues), from:
+  * the season at this venue (home side at home, away side away)   40%
+  * the whole season                                               35%
+  * the last 5 league games                                        25%
+each compared with the league average and pulled toward it so freak results don't dominate; then
+  * team news: starting XI v the team's regulars (3+ starts in last 5). Regular keeper out +8% to the
+    opponent's goals, each regular defender out +4%, each regular forward out -5% to own goals
+    (starting guesses, being measured);
+  * your feel: --feel "Team=+15" moves that game's goals by that percent.
+Treble = the 3 games with the highest chance of Over 2.5 (and of Over 3.5 for the bigger payout).
+Prices are fetched only to show the odds of the chosen legs; --value picks by edge instead.
 
-Main treble: the 3 games with the highest chance of Over 2.5 - prices play no part in the pick
-(they are shown so you know the odds). Bigger-payout treble: the same for Over 3.5.
---value instead picks where our chance beats the price most (Over 2.5 at 1.40-2.30, Over 3.5 at 2.00-4.00).
-Test bets: the season backtest found no edge in pre-match overs from results-table stats; the
-team-news part is what is being tested. Small stakes until the log says otherwise.
+Backtest of the numbers alone (top 3 by our chance every Saturday, 52 Saturdays over two seasons):
+our numbers said the legs win ~70%, they won ~60%, about what the prices said - the trebles lost.
+So the results-table part is no edge on its own; team news and your feel are what is being tested,
+and every pick is logged with both so we can see if they add anything.
 """
 import argparse
 import csv
@@ -101,14 +101,83 @@ def team_news(fid, league_id, date, teams_ids):
     return home_f, away_f, describe("H", mh) + " | " + describe("A", ma)
 
 
-def pick(date, kick, legs, check_news=True):
-    teams = scan.load_teams(os.path.join(HERE, "..", "scanner", "teams.csv"))
+_recent_cache = {}
+
+
+def recent_goals(team_id, league_id, before, n=5):
+    """(goals for, goals against) per game over the team's last n league games, or None."""
+    key = (team_id, league_id)
+    if key not in _recent_cache:
+        _recent_cache[key] = get("fixtures", team=team_id, league=league_id, season=2026, last=8)
+    past = [f for f in _recent_cache[key] if f["fixture"]["date"][:10] < before
+            and f["fixture"]["status"]["short"] in ("FT", "AET", "PEN")]
+    past = sorted(past, key=lambda f: f["fixture"]["date"])[-n:]
+    if len(past) < 3:
+        return None
+    gf = sum(f["goals"]["home"] if f["teams"]["home"]["id"] == team_id else f["goals"]["away"] for f in past)
+    ga = sum(f["goals"]["away"] if f["teams"]["home"]["id"] == team_id else f["goals"]["home"] for f in past)
+    return gf / len(past), ga / len(past)
+
+
+def our_goals(st_h, st_a, league_tot, recent_h, recent_a):
+    """Our own expected goals (home, away) - no bookmaker input.
+    Mix of: the season at this venue (home side's home games, away side's away games), the whole
+    season, and the last 5 league games; each measured against the league average and pulled 25-40%
+    toward average so a few freak results don't dominate."""
+    hp, ap_ = league_tot
+    home_avg, away_avg = hp["home_gf"] / hp["n"], hp["away_gf"] / hp["n"]   # league goals per game by venue
+    all_avg = (home_avg + away_avg) / 2
+
+    def ratio(x, avg, shrink):
+        return 1 + shrink * (x / avg - 1) if avg else 1
+
+    h, a = st_h, st_a
+    # venue split (smaller samples -> pulled harder to average)
+    h_att_v = ratio(h["home"]["goals"]["for"] / max(1, h["home"]["played"]), home_avg, 0.6)
+    h_def_v = ratio(h["home"]["goals"]["against"] / max(1, h["home"]["played"]), away_avg, 0.6)
+    a_att_v = ratio(a["away"]["goals"]["for"] / max(1, a["away"]["played"]), away_avg, 0.6)
+    a_def_v = ratio(a["away"]["goals"]["against"] / max(1, a["away"]["played"]), home_avg, 0.6)
+    # whole season
+    h_att_s = ratio(h["all"]["goals"]["for"] / max(1, h["all"]["played"]), all_avg, 0.75)
+    h_def_s = ratio(h["all"]["goals"]["against"] / max(1, h["all"]["played"]), all_avg, 0.75)
+    a_att_s = ratio(a["all"]["goals"]["for"] / max(1, a["all"]["played"]), all_avg, 0.75)
+    a_def_s = ratio(a["all"]["goals"]["against"] / max(1, a["all"]["played"]), all_avg, 0.75)
+    # last 5
+    h_att_r, h_def_r = (ratio(recent_h[0], all_avg, 0.5), ratio(recent_h[1], all_avg, 0.5)) if recent_h else (h_att_s, h_def_s)
+    a_att_r, a_def_r = (ratio(recent_a[0], all_avg, 0.5), ratio(recent_a[1], all_avg, 0.5)) if recent_a else (a_att_s, a_def_s)
+    mix = lambda v, s_, r: 0.4 * v + 0.35 * s_ + 0.25 * r
+    hx = home_avg * mix(h_att_v, h_att_s, h_att_r) * mix(a_def_v, a_def_s, a_def_r)
+    ax = away_avg * mix(a_att_v, a_att_s, a_att_r) * mix(h_def_v, h_def_s, h_def_r)
+    return max(0.2, hx), max(0.2, ax)
+
+
+def parse_feel(text):
+    """'Luton=+15,Celtic=-10' -> {'luton': 1.15, 'celtic': 0.90} (percent change to the game's goals)."""
+    out = {}
+    for part in filter(None, (text or "").split(",")):
+        name, _, pct = part.partition("=")
+        out[name.strip().lower()] = 1 + float(pct) / 100
+    return out
+
+
+def pick(date, kick, legs, check_news=True, feel=None):
+    feel = feel or {}
     games = []
     for lid, lname in LEAGUES.items():
         fixtures = [f for f in get("fixtures", league=lid, season=2026, date=date)
                     if f["fixture"]["date"][11:16] == kick and f["fixture"]["status"]["short"] == "NS"]
         if not fixtures:
             continue
+        table = {}
+        for group in (get("standings", league=lid, season=2026) or [{"league": {"standings": []}}])[0]["league"]["standings"]:
+            for row in group:
+                table[row["team"]["id"]] = row
+        if not table:
+            continue
+        tot = {"n": sum(r["home"]["played"] for r in table.values()),
+               "home_gf": sum(r["home"]["goals"]["for"] for r in table.values()),
+               "away_gf": sum(r["away"]["goals"]["for"] for r in table.values())}
+        # prices are fetched only to show the odds of the legs chosen - they play no part in the pick
         odds, page = [], 1
         while True:
             resp = get("odds", league=lid, season=2026, date=date, bet=5, page=page)
@@ -119,76 +188,83 @@ def pick(date, kick, legs, check_news=True):
         by_fixture = {o["fixture"]["id"]: o for o in odds}
         for f in fixtures:
             fid = f["fixture"]["id"]
-            home, away = f["teams"]["home"]["name"], f["teams"]["away"]["name"]
-            if fid not in by_fixture:
+            home, away = f["teams"]["home"], f["teams"]["away"]
+            if home["id"] not in table or away["id"] not in table or table[home["id"]]["all"]["played"] < 5:
                 continue
-            market, best, _ = market_chances(by_fixture[fid]["bookmakers"])
-            if 2.5 not in market:
-                continue
-            # our pre-match total: market, blended 30% with the team model where we have it
-            m_total = scan.total_xg_from_chance(market[2.5], 2.5)
-            share, total = 0.5, m_total
-            hk, ak = scan.find_team(home, teams), scan.find_team(away, teams)
-            if hk and ak and hk != ak and teams[hk]["league"] == teams[ak]["league"]:
-                h, a = teams[hk], teams[ak]
-                hx, ax = scan.expected_goals((h["played"], h["gf"], h["ga"]), (a["played"], a["gf"], a["ga"]),
-                                             h["league_avg"], 0.75, 1.10)
-                share, total = hx / (hx + ax), 0.3 * (hx + ax) + 0.7 * m_total
+            rh, ra = recent_goals(home["id"], lid, date), recent_goals(away["id"], lid, date)
+            hx, ax = our_goals(table[home["id"]], table[away["id"]], (tot, None), rh, ra)
+            notes = []
             news, text = None, "line-ups not out"
             if check_news:
-                news = team_news(fid, lid, date, (f["teams"]["home"]["id"], f["teams"]["away"]["id"]))
+                news = team_news(fid, lid, date, (home["id"], away["id"]))
             if news:
                 hf, af, text = news
-                total = total * share * hf + total * (1 - share) * af
+                hx, ax = hx * hf, ax * af
+            for name, factor in feel.items():
+                if name in home["name"].lower() or name in away["name"].lower():
+                    hx, ax = hx * factor, ax * factor
+                    notes.append(f"your feel {factor - 1:+.0%}")
+            total = hx + ax
             ours = {l: scan.poisson_at_least(total, int(l + 0.5)) for l in (2.5, 3.5)}
-            games.append({"fid": fid, "match": f"{home} v {away}", "league": lname, "ours": ours,
-                          "best": best, "news": text, "has_news": bool(news)})
+            best = market_chances(by_fixture[fid]["bookmakers"])[1] if fid in by_fixture else {}
+            form = lambda r: f"{r[0]:.1f}-{r[1]:.1f}" if r else "?"
+            games.append({"fid": fid, "match": f"{home['name']} v {away['name']}", "league": lname,
+                          "ours": ours, "xg": (hx, ax), "best": best, "has_news": bool(news),
+                          "news": text + (" | " + ", ".join(notes) if notes else ""),
+                          "why": f"last 5: {home['name']} {form(rh)}, {away['name']} {form(ra)} (scored-conceded per game)"})
     return games
 
 
 def build(games, line, lo, hi, legs, value=False):
-    """Default: the legs with the highest chance of goals, prices ignored.
-    value=True: the legs where our chance beats the price most, within the price band."""
+    """Default: the games with the highest chance of goals by OUR numbers - prices play no part.
+    value=True: where our chance beats the price most, within the price band."""
     cands = []
     for g in games:
         price = g["best"].get(line)
-        if not price:
-            continue
-        if value and not lo <= price <= hi:
-            continue
-        edge = g["ours"][line] - 1 / price
-        cands.append((edge if value else g["ours"][line], edge, g, price))
+        if value:
+            if not price or not lo <= price <= hi:
+                continue
+            cands.append((g["ours"][line] - 1 / price, g, price))
+        else:
+            cands.append((g["ours"][line], g, price))
     cands.sort(key=lambda c: -c[0])
-    return [(edge, g, price) for _, edge, g, price in cands[:legs]]
+    return cands[:legs]
 
 
-def show_and_log(date, games, legs, value=False):
+def show_and_log(date, games, legs, value=False, top_list=10):
     now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M")
     with_news = sum(g["has_news"] for g in games)
-    print(f"SATURDAY OVERS TREBLE  {date}  ({len(games)} games priced, team news for {with_news})\n")
+    print(f"GOAL POTENTIAL  {date}  ({len(games)} games rated on our numbers only, team news for {with_news})\n")
+    ranked = sorted(games, key=lambda g: -(g["xg"][0] + g["xg"][1]))
+    for i, g in enumerate(ranked[:top_list], 1):
+        print(f"{i:>2}. {g['match']} [{g['league']}]  {g['xg'][0] + g['xg'][1]:.2f} goals expected | "
+              f"O2.5 {g['ours'][2.5]:.0%}  O3.5 {g['ours'][3.5]:.0%}")
+        print(f"    {g['why']} | {g['news']}")
+    print()
     rows = []
     for name, (line, lo, hi) in TREBLES.items():
         picks = build(games, line, lo, hi, legs, value)
         if len(picks) < legs:
-            print(f"{name}: not enough legs\n")
             continue
-        odds = prod(p for _, _, p in picks)
-        title = ("MAIN" if name == "main" else "BIGGER PAYOUT") + (" (value)" if value else " (most likely goals)")
-        print(f"{title}: Over {line} {'treble' if legs == 3 else f'{legs}-fold'} @ {odds:.2f}  (EUR10 returns EUR{10 * odds:.0f})")
-        for i, (edge, g, price) in enumerate(picks, 1):
-            print(f"  {i}. {g['match']} [{g['league']}]  O{line} @ {price:.2f}")
-            print(f"     ours {g['ours'][line]:.0%} v price {1 / price:.0%} ({edge * 100:+.0f} pts) | {g['news']}")
+        priced = all(p for _, _, p in picks)
+        odds = prod(p for _, _, p in picks) if priced else 0
+        title = ("MAIN" if name == "main" else "BIGGER PAYOUT") + (" (value)" if value else "")
+        kind = "treble" if legs == 3 else f"{legs}-fold"
+        print(f"{title}: Over {line} {kind}" + (f" - odds {odds:.2f} (EUR10 returns EUR{10 * odds:.0f})" if priced else ""))
+        for i, (_, g, price) in enumerate(picks, 1):
+            print(f"  {i}. {g['match']}  O{line} {g['ours'][line]:.0%}" + (f"  (best price {price:.2f})" if price else "  (no price found)"))
             rows.append({"picked_at": now, "date": date, "treble": name, "leg": i, "fixture_id": g["fid"],
-                         "match": g["match"], "league": g["league"], "line": line, "price": price,
-                         "price_chance": round(1 / price, 3), "our_chance": round(g["ours"][line], 3),
-                         "edge": round(edge, 3), "team_news": g["news"], "combined_odds": round(odds, 2)})
+                         "match": g["match"], "league": g["league"], "line": line, "price": price or "",
+                         "price_chance": round(1 / price, 3) if price else "", "our_chance": round(g["ours"][line], 3),
+                         "edge": round(g["ours"][line] - 1 / price, 3) if price else "",
+                         "team_news": g["news"], "combined_odds": round(odds, 2) if priced else ""})
         print()
-    flagged = [g for g in games if "keeper" in g["news"] or "ROTATED" in g["news"] or g["news"].count(" def") >= 1]
+    flagged = [g for g in games if "keeper" in g["news"] or "ROTATED" in g["news"] or " def" in g["news"]]
     if flagged:
         print("Team-news flags:")
         for g in flagged:
             print(f"  {g['match']}: {g['news']}")
-    print("\nTest bets - small stakes until the log shows the team-news edge is real.")
+    print("\nPicked on our numbers only (no prices). Test bets - small stakes until the log shows an edge.")
     if rows:
         new = not os.path.exists(LOG)
         with open(LOG, "a", newline="") as f:
@@ -231,7 +307,7 @@ def report():
     for (when, name), legs in sorted(bets.items()):
         done = all(l["leg_won"] != "" for l in legs)
         won = done and all(l["leg_won"] == "1" for l in legs)
-        odds = float(legs[0]["combined_odds"])
+        odds = float(legs[0]["combined_odds"] or 0)
         status = "pending" if not done else ("WON" if won else "lost")
         print(f"{legs[0]['date']} {name:<5} @ {odds:.2f} {status:<7} " +
               " | ".join(f"{l['match']} {l['final_score'] or '?'}" for l in legs))
@@ -252,6 +328,7 @@ if __name__ == "__main__":
     ap.add_argument("date", nargs="?", default=dt.date.today().isoformat())
     ap.add_argument("--kick", default="15:00", help="kick-off time (UTC = UK time in winter)")
     ap.add_argument("--legs", type=int, default=3)
+    ap.add_argument("--feel", default="", help="your feel, e.g. \"Luton=+15,Celtic=-10\" (%% change to that game's goals)")
     ap.add_argument("--value", action="store_true", help="pick by edge over the price instead of most likely")
     ap.add_argument("--no-news", action="store_true", help="skip the line-up check")
     ap.add_argument("--settle", action="store_true")
@@ -262,4 +339,4 @@ if __name__ == "__main__":
     elif a.report:
         report()
     else:
-        show_and_log(a.date, pick(a.date, a.kick, a.legs, not a.no_news), a.legs, a.value)
+        show_and_log(a.date, pick(a.date, a.kick, a.legs, not a.no_news, parse_feel(a.feel)), a.legs, a.value)
