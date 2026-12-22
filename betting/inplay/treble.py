@@ -17,8 +17,9 @@ For every game:
      treble is logged with the absences so the effect can be measured after a few weeks.
   3. Edge = our chance - the chance the best price implies.
 
-Main treble: the 3 Over 2.5 legs (price 1.40-2.30) with the biggest edge, one per game.
-Bigger-payout treble: the same for Over 3.5 at 2.00-4.00.
+Main treble: the 3 games with the highest chance of Over 2.5 - prices play no part in the pick
+(they are shown so you know the odds). Bigger-payout treble: the same for Over 3.5.
+--value instead picks where our chance beats the price most (Over 2.5 at 1.40-2.30, Over 3.5 at 2.00-4.00).
 Test bets: the season backtest found no edge in pre-match overs from results-table stats; the
 team-news part is what is being tested. Small stakes until the log says otherwise.
 """
@@ -145,30 +146,34 @@ def pick(date, kick, legs, check_news=True):
     return games
 
 
-def build(games, line, lo, hi, legs):
+def build(games, line, lo, hi, legs, value=False):
+    """Default: the legs with the highest chance of goals, prices ignored.
+    value=True: the legs where our chance beats the price most, within the price band."""
     cands = []
     for g in games:
         price = g["best"].get(line)
-        if not price or not lo <= price <= hi:
+        if not price:
+            continue
+        if value and not lo <= price <= hi:
             continue
         edge = g["ours"][line] - 1 / price
-        cands.append((edge, g, price))
+        cands.append((edge if value else g["ours"][line], edge, g, price))
     cands.sort(key=lambda c: -c[0])
-    return cands[:legs]
+    return [(edge, g, price) for _, edge, g, price in cands[:legs]]
 
 
-def show_and_log(date, games, legs):
+def show_and_log(date, games, legs, value=False):
     now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M")
     with_news = sum(g["has_news"] for g in games)
     print(f"SATURDAY OVERS TREBLE  {date}  ({len(games)} games priced, team news for {with_news})\n")
     rows = []
     for name, (line, lo, hi) in TREBLES.items():
-        picks = build(games, line, lo, hi, legs)
+        picks = build(games, line, lo, hi, legs, value)
         if len(picks) < legs:
             print(f"{name}: not enough legs\n")
             continue
         odds = prod(p for _, _, p in picks)
-        title = "MAIN" if name == "main" else "BIGGER PAYOUT"
+        title = ("MAIN" if name == "main" else "BIGGER PAYOUT") + (" (value)" if value else " (most likely goals)")
         print(f"{title}: Over {line} {'treble' if legs == 3 else f'{legs}-fold'} @ {odds:.2f}  (EUR10 returns EUR{10 * odds:.0f})")
         for i, (edge, g, price) in enumerate(picks, 1):
             print(f"  {i}. {g['match']} [{g['league']}]  O{line} @ {price:.2f}")
@@ -247,6 +252,7 @@ if __name__ == "__main__":
     ap.add_argument("date", nargs="?", default=dt.date.today().isoformat())
     ap.add_argument("--kick", default="15:00", help="kick-off time (UTC = UK time in winter)")
     ap.add_argument("--legs", type=int, default=3)
+    ap.add_argument("--value", action="store_true", help="pick by edge over the price instead of most likely")
     ap.add_argument("--no-news", action="store_true", help="skip the line-up check")
     ap.add_argument("--settle", action="store_true")
     ap.add_argument("--report", action="store_true")
@@ -256,4 +262,4 @@ if __name__ == "__main__":
     elif a.report:
         report()
     else:
-        show_and_log(a.date, pick(a.date, a.kick, a.legs, not a.no_news), a.legs)
+        show_and_log(a.date, pick(a.date, a.kick, a.legs, not a.no_news), a.legs, a.value)
