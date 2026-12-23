@@ -1,0 +1,7 @@
+picked_at,date,treble,leg,fixture_id,match,league,line,price,price_chance,our_chance,edge,team_news,combined_odds,final_score,leg_won
+2026-12-23 17:48,2026-12-26,user,1,1585415,Boreham Wood v Wealdstone,National League,2.5,1.33,0.752,0.713,-0.038,"chosen by user Wed 23 Dec, before line-ups",3.15,,
+2026-12-23 17:48,2026-12-26,user,2,1557839,Dumbarton v Clyde,Scottish League Two,2.5,1.42,0.704,0.769,0.064,"chosen by user Wed 23 Dec, before line-ups",3.15,,
+2026-12-23 17:48,2026-12-26,user,3,1587971,Chorley v Morecambe,National League North,2.5,1.67,0.599,0.726,0.127,"chosen by user Wed 23 Dec, before line-ups",3.15,,
+2026-12-23 17:48,2026-12-26,user_big,1,1585415,Boreham Wood v Wealdstone,National League,3.5,1.83,0.546,0.505,-0.042,"chosen by user Wed 23 Dec, before line-ups",9.83,,
+2026-12-23 17:48,2026-12-26,user_big,2,1557839,Dumbarton v Clyde,Scottish League Two,3.5,2.05,0.488,0.576,0.088,"chosen by user Wed 23 Dec, before line-ups",9.83,,
+2026-12-23 17:48,2026-12-26,user_big,3,1587971,Chorley v Morecambe,National League North,3.5,2.62,0.382,0.52,0.139,"chosen by user Wed 23 Dec, before line-ups",9.83,,
