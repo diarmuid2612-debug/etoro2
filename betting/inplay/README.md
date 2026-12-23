@@ -22,7 +22,7 @@ Run at about 14:05, once the team sheets are out:
 
     python betting/inplay/treble.py 2026-12-26
 
-Prices every 3pm game in the Premier League, EFL, National League and Scottish leagues, checks each
+Prices every 3pm game in the Premier League, EFL, National League (incl. North and South), Scottish leagues and NIFL Premiership, checks each
 side's starting XI against its regulars (3+ starts in the last 5 league games), and picks:
 
 * **Main** – Over 2.5 treble: the 3 games with the most goals expected on OUR numbers (season at venue, whole season, last 5, team news, your `--feel`). No prices in the pick.

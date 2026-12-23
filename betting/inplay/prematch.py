@@ -21,7 +21,8 @@ from inplay import get  # noqa: E402
 
 LEAGUES = {39: "Premier League", 40: "Championship", 41: "League One", 42: "League Two",
            43: "National League", 179: "Scottish Premiership", 180: "Scottish Championship",
-           183: "Scottish League One", 184: "Scottish League Two"}
+           183: "Scottish League One", 184: "Scottish League Two",
+           50: "National League North", 51: "National League South", 408: "NIFL Premiership"}
 LINES = (2.5, 3.5, 4.5)
 
 
