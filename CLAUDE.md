@@ -37,6 +37,9 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   holding (only one up over 30 days), so new money rebalances the weights instead of selling it. Trim a small
   slice only if it runs to ~0.45–0.50 and grows to ~30–35% of the alts, or reduce on a daily close below ~0.30
   (uptrend broken). Account holder does any DRV sale on Coinbase by hand.
+- SUI limit buys placed by the account holder on another platform (25 Dec 2026, in EURO): €0.53 (≈$0.567, just above the
+  0.551–0.555 support) and €0.51 (≈$0.546, just under the 23 Dec 0.551 low); the earlier €0.47 order was cancelled.
+  Claude cannot see these orders; ask the account holder about fills when SUI trades at those levels.
 
 ## 1. The chart sets the stop
 
