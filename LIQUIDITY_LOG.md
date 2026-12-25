@@ -238,3 +238,26 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
   financial conditions ✗ (GMI red); excess liquidity turning up ✗ (first uptick, −1.44); Market Light green ✗.
   **0 of 6.** No 'trend has turned' buy.
 - Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
+
+### 25 Dec 2026 (weekly) — turn checklist 0 of 6 (two improving, one worse)
+- Excess liquidity (ours) **−0.98pp** (16 Dec data; proxy 26,150bn) vs −1.37 a week earlier (revised by the H.8 bank-credit
+  update): second straight rise, closest to 0 since mid-October. The 23 Dec Fed (H.4.1) update was delayed by the holiday.
+- PCE/GDP (23 Dec): core PCE Nov **3.4%** YoY (f 3.4%, prev 3.3%), Q3 GDP **4.3%** (f 4.3%): in line. January hike still
+  ~80% priced (17–18 Dec readings; not re-checked).
+- DXY (eToro USDOLLAR) **105.68** (105.74 last week): flat, above 102. 2-year 4.85 vs fed funds 4.14 = **+71bp** (from +57:
+  worse, front end repricing hikes). 2s10s **19bp** (from 18). HY spread **3.55%** (3.89 → 3.55: clearly easing, under 4%).
+  BTC ETF weekly flows: not fetched.
+- GMI, Real Vision (as of 25 Dec): no regime state changes (risk-on "Expansion · fading"; liquidity rising, decelerating;
+  financial conditions **red** since 25 Sep; hikes priced; excess liquidity **scarce**; clock mid-to-late rise). Seasons not
+  re-read (monthly; 18 Dec: Summer cooling, inflation gauge Hot). **Market Light red** (week of 18 Dec, since 13 Nov; tonight's
+  Friday close gives the next read). Crypto Liquidity Composite −0.72σ (20 Dec, falling); stablecoin 90-day supply −7.61%
+  (6th pct). BTC −2.03σ vs fair value $143,737; cycle gauge −1.91σ; Mayer 0.72; **MVRV 1.00 = BTC back at the realized price
+  $49,587**.
+- BTC **~49,950** (24 Dec daily close 48,571, just under the 48,700 lower-high line; today high 50,175). Weekly swing low
+  42,451 (16 Dec), cycle low 40,819 (5 Dec). Under 58,562, 72,049, 80,300 and the 200-week average (~68,600 est., not
+  recomputed). A daily/weekly close above ~48,700–51,000 would be the first 'low is in' sign.
+- BTC holdings: 7 positions at 1x, $1,139.29 in, value $860, **−$279 (−24.5%)** (from −32% last week). No pending BTC orders;
+  free cash $0.01.
+- Checklist: DXY <100 ✗; 2y−FF toward 0 ✗ (worse, +71bp); 2s10s steepening ✗; financial conditions ✗ (GMI red; HY easing);
+  excess liquidity turning up ✗ (second uptick, −0.98, nearly there); Market Light green ✗. **0 of 6.** No 'trend has turned' buy.
+- Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
