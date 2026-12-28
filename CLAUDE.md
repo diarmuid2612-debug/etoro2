@@ -41,7 +41,12 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   (28 Dec) because the money was needed for bills. No deposit before January.
 - **Weekly buying from January 2027** (account holder, 28 Dec): once back at work, set orders weekly with that week's
   free cash. Each week: read free cash, then propose waiting orders (plus any market slice) per the deposit plan and the
-  relative-strength leader from the Monday check, as previews for a yes. Weekly amount and day to be agreed.
+  relative-strength leader from the Monday check, as previews for a yes.
+  **Agreed 28 Dec: Mondays, about €100 a week** (≈$115–117 after conversion; the account holder moves it into the
+  eToro Trading account). Default split: **BTC ~€60** (about half at market or a near level, half as a waiting MIT at
+  the next support) and **alts ~€40 to the current relative-strength leader** (HYPE as of 28 Dec), as a near-support MIT;
+  SUI only if it leads or sits at 0.55–0.56 / 0.50; NEAR and DRV no adds. All 1x, no stops. Each Monday also list the
+  still-unfilled orders and suggest cancelling any that are stale (price ran >15% away) so cash is not tied up.
 
 ## 1. The chart sets the stop
 
