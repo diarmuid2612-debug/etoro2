@@ -37,9 +37,11 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   holding (only one up over 30 days), so new money rebalances the weights instead of selling it. Trim a small
   slice only if it runs to ~0.45–0.50 and grows to ~30–35% of the alts, or reduce on a daily close below ~0.30
   (uptrend broken). Account holder does any DRV sale on Coinbase by hand.
-- SUI limit buys placed by the account holder on another platform (25 Dec 2026, in EURO): €0.53 (≈$0.567, just above the
-  0.551–0.555 support) and €0.51 (≈$0.546, just under the 23 Dec 0.551 low); the earlier €0.47 order was cancelled.
-  Claude cannot see these orders; ask the account holder about fills when SUI trades at those levels.
+- SUI limit buys (€0.53 / €0.51, placed 25 Dec on another platform) did NOT fill: the account holder cancelled them
+  (28 Dec) because the money was needed for bills. No deposit before January.
+- **Weekly buying from January 2027** (account holder, 28 Dec): once back at work, set orders weekly with that week's
+  free cash. Each week: read free cash, then propose waiting orders (plus any market slice) per the deposit plan and the
+  relative-strength leader from the Monday check, as previews for a yes. Weekly amount and day to be agreed.
 
 ## 1. The chart sets the stop
 
