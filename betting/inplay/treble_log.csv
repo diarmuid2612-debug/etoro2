@@ -11,3 +11,9 @@ picked_at,date,treble,leg,fixture_id,match,league,line,price,price_chance,our_ch
 2026-12-26 14:11,2026-12-26,big,1,1557839,Dumbarton v Clyde,Scottish League Two,3.5,2.5,0.4,0.576,0.176,line-ups not out,12.38,1-1,0
 2026-12-26 14:11,2026-12-26,big,2,1557103,East Kilbride v Queen of the South,Scottish League One,3.5,1.8,0.556,0.529,-0.027,line-ups not out,12.38,7-0,1
 2026-12-26 14:11,2026-12-26,big,3,1557842,Spartans v Edinburgh City,Scottish League Two,3.5,2.75,0.364,0.525,0.161,line-ups not out,12.38,2-1,0
+2026-12-28 07:42,2026-12-28,user,1,1585428,Carlisle v Hartlepool,National League,2.5,1.57,0.637,0.65,,chosen by user 28 Dec (season numbers + similar opponents),3.35,,
+2026-12-28 07:42,2026-12-28,user,2,1588536,Chesham United v Slough Town,National League - South,2.5,1.57,0.637,0.66,,chosen by user 28 Dec (season numbers + similar opponents),3.35,,
+2026-12-28 07:42,2026-12-28,user,3,1588539,Farnham Town v Dorking Wanderers,National League - South,2.5,1.36,0.735,0.72,,chosen by user 28 Dec (season numbers + similar opponents),3.35,,
+2026-12-28 07:42,2026-12-28,user_big,1,1585428,Carlisle v Hartlepool,National League,3.5,2.4,0.417,0.43,,chosen by user 28 Dec (season numbers + similar opponents),11.48,,
+2026-12-28 07:42,2026-12-28,user_big,2,1588536,Chesham United v Slough Town,National League - South,3.5,2.44,0.41,0.44,,chosen by user 28 Dec (season numbers + similar opponents),11.48,,
+2026-12-28 07:42,2026-12-28,user_big,3,1588539,Farnham Town v Dorking Wanderers,National League - South,3.5,1.96,0.51,0.51,,chosen by user 28 Dec (season numbers + similar opponents),11.48,,
