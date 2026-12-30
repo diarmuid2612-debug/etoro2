@@ -44,7 +44,7 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
 - **Weekly buying from January 2027** (account holder, 28 Dec): once back at work, set orders weekly with that week's
   free cash. Each week: read free cash, then propose waiting orders (plus any market slice) per the deposit plan and the
   relative-strength leader from the Monday check, as previews for a yes.
-  **Agreed 28 Dec: Mondays, about €100 a week** (≈$115–117 after conversion; the account holder moves it into the
+  **Agreed 28 Dec: Mondays, about €100 a week** (from 30 Dec: the amount varies, 75% of free cash, see "75 / 25 rule") (≈$115–117 after conversion; the account holder moves it into the
   eToro Trading account). Split changed 30 Dec 2026 (see "Alt tilt"): **BTC ~€30** (a near level or a waiting MIT
   at the next support) and **alts ~€70**: **HYPE ~€45, SUI ~€25**, as near-support MITs (or market if at support);
   NEAR and DRV no adds. All 1x, no stops. Each Monday also list the
@@ -58,6 +58,13 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   **"When the time comes" = the GMI Bitcoin Market Light turns green** (the turn signal): from then, new money goes
   **100% to alts** (HYPE first, then the relative-strength leaders), at market or near support, shown as previews for a
   yes. Whether to also switch existing BTC into alts is the account holder's call at that moment: ask, do not assume.
+- **75 / 25 rule (30 Dec 2026, account holder)**: each week's free cash varies; the account holder splits it
+  **75% to invest, 25% to a savings pot**. The account holder moves the 75% into the eToro Trading account and
+  keeps the 25% in a **bank savings account** (off eToro; an emergency/bills buffer, never invested in crypto unless
+  the account holder decides so). So whatever free cash sits in the eToro Trading account on Monday is the 75% and
+  is all invested per the 30/70 split (100% alts after the green light). Each Monday also show the matching savings
+  amount (= invested amount ÷ 3) as a reminder. eToro crypto minimum is $10 per order: with under ~$30 free use
+  fewer orders (e.g. one HYPE, or BTC + HYPE) rather than skipping.
 
 ## 1. The chart sets the stop
 
