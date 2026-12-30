@@ -23,12 +23,14 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
 - Buy plan agreed 28–29 Nov (for new money; nothing placed yet): while the Market Light is red, half as
   waiting orders (BTC 57,500 and 50,500 plus the existing 54,000; HYPE 57.00; no NEAR/SUI), half held as cash
   for the green light, then BTC at market (mostly BTC, a slice of HYPE). Every order still needs a yes.
+  **Superseded 30 Dec 2026:** at the green light new money goes ALL to alts (see "Alt tilt" below).
 
 ## Deposit plan for the coming weeks (11 Dec 2026, account holder: "add to HYPE and BTC")
 
 - Holdings across platforms (account holder, 11 Dec): NEAR €1,040, DRV €874 (Coinbase), SUI €846, HYPE €571 (≈€3,331
   in alts) plus BTC ≈€690 on eToro. Alt targets: HYPE 40 / SUI 30 / NEAR 20 / DRV 10; BTC should become the 40–50% anchor.
-- Each deposit (all 1x, no stops, long-term; every order still needs a yes, shown as a preview):
+- Each deposit (all 1x, no stops, long-term; every order still needs a yes, shown as a preview; **split superseded 30 Dec
+  by the 30/70 "Alt tilt" below; the levels still guide where to place orders**):
   **BTC ~60%** in thirds: ~⅓ at 44,000 (or at market if near it), ⅓ MIT 40,500, ⅓ MIT 35,000.
   **HYPE ~30%**: half at ~60–62 (market if there), half MIT 55.50 (then 52.00).
   **SUI ~10%**: MIT 0.50 (then 0.42). **NEAR: hold, no adds** (overweight). Market Light still red, so keep some
@@ -43,10 +45,19 @@ Longer-term ideas to watch are in `FUTURE_SETUPS.md`. Check their triggers durin
   free cash. Each week: read free cash, then propose waiting orders (plus any market slice) per the deposit plan and the
   relative-strength leader from the Monday check, as previews for a yes.
   **Agreed 28 Dec: Mondays, about €100 a week** (≈$115–117 after conversion; the account holder moves it into the
-  eToro Trading account). Default split: **BTC ~€60** (about half at market or a near level, half as a waiting MIT at
-  the next support) and **alts ~€40 to the current relative-strength leader** (HYPE as of 28 Dec), as a near-support MIT;
-  SUI only if it leads or sits at 0.55–0.56 / 0.50; NEAR and DRV no adds. All 1x, no stops. Each Monday also list the
+  eToro Trading account). Split changed 30 Dec 2026 (see "Alt tilt"): **BTC ~€30** (a near level or a waiting MIT
+  at the next support) and **alts ~€70**: **HYPE ~€45, SUI ~€25**, as near-support MITs (or market if at support);
+  NEAR and DRV no adds. All 1x, no stops. Each Monday also list the
   still-unfilled orders and suggest cancelling any that are stale (price ran >15% away) so cash is not tied up.
+- **Alt tilt (30 Dec 2026, account holder: "30 btc 70 alts and when the time comes we go all in alts, I know the
+  risk")**: the account holder chose more risk, betting on alts outperforming in the next bull. Across platforms the
+  crypto was already ~80% alts / ~20% BTC on 30 Dec. Weekly money: **30% BTC / 70% alts** (HYPE ~65% and SUI ~35% of
+  the alt part, unless the Monday relative-strength check shows another leader for 3+ weeks; NEAR/DRV no adds).
+  Guard rails: no leverage; no single alt above ~40–45% of the alts; buy at support, not spikes. The BTC target
+  "40–50% anchor" above is dropped.
+  **"When the time comes" = the GMI Bitcoin Market Light turns green** (the turn signal): from then, new money goes
+  **100% to alts** (HYPE first, then the relative-strength leaders), at market or near support, shown as previews for a
+  yes. Whether to also switch existing BTC into alts is the account holder's call at that moment: ask, do not assume.
 
 ## 1. The chart sets the stop
 
