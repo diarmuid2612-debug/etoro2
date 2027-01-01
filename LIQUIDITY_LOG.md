@@ -261,3 +261,24 @@ back above 102, the 2-year pushes higher. Then conditions re-tighten and the bas
 - Checklist: DXY <100 ✗; 2y−FF toward 0 ✗ (worse, +71bp); 2s10s steepening ✗; financial conditions ✗ (GMI red; HY easing);
   excess liquidity turning up ✗ (second uptick, −0.98, nearly there); Market Light green ✗. **0 of 6.** No 'trend has turned' buy.
 - Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
+
+### 1 Jan 2027 (weekly) — turn checklist 0 of 6 (liquidity slipped back)
+- Excess liquidity (ours) **−1.22pp** (30 Dec data; proxy 26,109bn) vs −1.15 (23 Dec) and −1.02 (16 Dec): the two-week rise
+  has reversed; still below 0. Bank credit lags ~1 week.
+- DXY (eToro USDOLLAR) **107.12** (31 Dec close; 105.68 last week): rising, further from 102/100. 2-year 4.83 vs fed funds 4.14
+  = **+69bp** (from +71: flat). 2s10s **23bp** (from 19: steeper, but from the long end, not the front end). HY spread
+  **3.56%** (flat, under 4%). BTC ETF weekly flows: not fetched. January hike odds: not re-checked (~80% on 17–18 Dec).
+- GMI, Real Vision (as of 1 Jan 2027): no regime state changes (risk-on "Expansion · fading"; liquidity rising; financial
+  conditions **red** since 25 Sep; hikes priced; excess liquidity **scarce**; clock mid-to-late rise). Seasons not re-read
+  (monthly). **Market Light red** (week of 25 Dec, since 13 Nov; tonight's Friday close gives the next read). Crypto Liquidity
+  Composite −0.74σ (27 Dec, falling); stablecoin 90-day supply −8.36% (5th pct). BTC −2.04σ vs fair value $143,868; cycle
+  gauge −1.85σ; Mayer 0.74; MVRV 1.03; realized price $49,430 (BTC just above it).
+- BTC **49,335** (week so far 47,649–51,644; last weekly close 49,624). Weekly swing low 42,451 (16 Dec), cycle low 40,819
+  (5 Dec). Under 58,562, 72,049, 80,300 and the 200-week average (~68,800 est., +~175/week from 25 Dec; not recomputed).
+  Two weekly closes near the realized price; a close above ~51,000 would be the first 'low is in' sign.
+- BTC holdings: 7 positions at 1x, 0.017223 BTC, $1,139.29 in, avg 66,149, value $850, **−$290 (−25.4%)**. No pending BTC
+  orders; free cash $0.01.
+- Checklist: DXY <100 ✗ (107, rising); 2y−FF toward 0 ✗ (+69bp); 2s10s steepening from the front end ✗; financial
+  conditions ✗ (GMI red); excess liquidity turning up ✗ (slipped back to −1.22); Market Light green ✗. **0 of 6.** No 'trend
+  has turned' buy.
+- Source: GMI, Real Vision — https://app.realvision.com/datacenter?topic=dashboards&subTopic=gmi&utm_source=realvision_mcp&utm_medium=ai_assistant&utm_campaign=free_mcp&utm_content=rv_macro_regime
